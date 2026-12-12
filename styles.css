@@ -679,27 +679,27 @@ html[data-theme="light"] .project-featured.project-gold {
   --spotlight: rgba(166, 127, 34, 0.08);
 }
 
-/* Lenos Launcher Signature Emerald + Violet Accent */
+/* Lenos Launcher Signature Yellow / Gold Accent */
 .project-featured.project-lenos {
-  --accent: #22c55e;
-  --accent-strong: #4ade80;
-  --accent-soft: rgba(34, 197, 94, 0.14);
-  --accent-border: rgba(34, 197, 94, 0.34);
-  --accent-ink: #06140b;
-  --accent-shadow: rgba(34, 197, 94, 0.24);
-  --accent-shadow-hover: rgba(34, 197, 94, 0.36);
-  --spotlight: rgba(34, 197, 94, 0.085);
+  --accent: #facc15;
+  --accent-strong: #fde047;
+  --accent-soft: rgba(250, 204, 21, 0.14);
+  --accent-border: rgba(250, 204, 21, 0.36);
+  --accent-ink: #141004;
+  --accent-shadow: rgba(250, 204, 21, 0.24);
+  --accent-shadow-hover: rgba(250, 204, 21, 0.36);
+  --spotlight: rgba(250, 204, 21, 0.085);
 }
 
 html[data-theme="light"] .project-featured.project-lenos {
-  --accent: #16a34a;
-  --accent-strong: #15803d;
-  --accent-soft: rgba(22, 163, 74, 0.11);
-  --accent-border: rgba(22, 163, 74, 0.3);
+  --accent: #ca8a04;
+  --accent-strong: #a16207;
+  --accent-soft: rgba(202, 138, 4, 0.12);
+  --accent-border: rgba(202, 138, 4, 0.32);
   --accent-ink: #ffffff;
-  --accent-shadow: rgba(22, 163, 74, 0.22);
-  --accent-shadow-hover: rgba(22, 163, 74, 0.32);
-  --spotlight: rgba(22, 163, 74, 0.075);
+  --accent-shadow: rgba(202, 138, 4, 0.22);
+  --accent-shadow-hover: rgba(202, 138, 4, 0.32);
+  --spotlight: rgba(202, 138, 4, 0.08);
 }
 
 .project-visual {
@@ -719,8 +719,8 @@ html[data-theme="light"] .project-featured.project-lenos {
 
 .project-lenos .project-visual {
   background:
-    radial-gradient(circle at 18% 0%, rgba(34, 197, 94, 0.15), transparent 52%),
-    radial-gradient(circle at 90% 100%, rgba(139, 92, 246, 0.14), transparent 52%),
+    radial-gradient(circle at 18% 0%, rgba(250, 204, 21, 0.16), transparent 54%),
+    radial-gradient(circle at 90% 100%, rgba(245, 158, 11, 0.11), transparent 52%),
     var(--surface);
 }
 
@@ -968,17 +968,6 @@ html[data-theme="light"] .project-featured.project-lenos {
   object-fit: contain;
 }
 
-.lenos-ver-pill {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: #4ade80;
-  background: rgba(34, 197, 94, 0.16);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  padding: 2px 6px;
-  border-radius: 6px;
-}
-
 .lenos-mini-user {
   display: inline-flex;
   align-items: center;
@@ -991,8 +980,8 @@ html[data-theme="light"] .project-featured.project-lenos {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+  background: #facc15;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
 }
 
 .lenos-loaders {
@@ -1018,9 +1007,9 @@ html[data-theme="light"] .project-featured.project-lenos {
 }
 
 .lenos-loader-btn.active {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: rgba(168, 85, 247, 0.52);
-  color: #e9d5ff;
+  background: rgba(250, 204, 21, 0.18);
+  border-color: rgba(250, 204, 21, 0.5);
+  color: #fef08a;
 }
 
 .lenos-profile-box {
@@ -1060,9 +1049,9 @@ html[data-theme="light"] .project-featured.project-lenos {
   font-family: var(--font-mono);
   font-size: 0.67rem;
   font-weight: 700;
-  color: #4ade80;
-  background: rgba(34, 197, 94, 0.14);
-  border: 1px solid rgba(34, 197, 94, 0.28);
+  color: #fde047;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.3);
   padding: 4px 8px;
   border-radius: 7px;
   flex-shrink: 0;
@@ -1104,7 +1093,7 @@ html[data-theme="light"] .project-featured.project-lenos {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #22c55e, #4ade80);
+  background: linear-gradient(90deg, #eab308, #fde047);
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1116,18 +1105,18 @@ html[data-theme="light"] .project-featured.project-lenos {
   padding: 9px 15px;
   border-radius: 9px;
   border: none;
-  background: #22c55e;
-  color: #06140b;
+  background: #facc15;
+  color: #141004;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.32);
+  box-shadow: 0 6px 18px rgba(250, 204, 21, 0.32);
   transition: background-color 0.16s ease, transform 0.14s ease;
   flex-shrink: 0;
 }
 
 .lenos-play-btn:hover {
-  background: #4ade80;
+  background: #fde047;
   transform: translateY(-1px);
 }
 
