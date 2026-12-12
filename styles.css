@@ -703,12 +703,18 @@ html[data-theme="light"] .project-featured.project-lenos {
 }
 
 .project-visual {
+  min-width: 0;
+  max-width: 100%;
   background:
     radial-gradient(circle at 20% 0%, var(--accent-soft), transparent 58%),
     var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 18px;
+}
+
+.project-info {
+  min-width: 0;
 }
 
 .project-lenos .project-visual {
@@ -722,7 +728,8 @@ html[data-theme="light"] .project-featured.project-lenos {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   margin-bottom: 14px;
   font-size: 0.76rem;
 }
@@ -925,6 +932,8 @@ html[data-theme="light"] .project-featured.project-lenos {
 
 /* Mini Lenos Launcher Preview */
 .lenos-mini {
+  min-width: 0;
+  max-width: 100%;
   background: #0d0e12;
   color: #f4f6fa;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -940,7 +949,8 @@ html[data-theme="light"] .project-featured.project-lenos {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   padding-bottom: 11px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1190,6 +1200,7 @@ html[data-theme="light"] .project-featured.project-lenos {
 }
 
 .metric-chip {
+  min-width: 0;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -1520,18 +1531,18 @@ html[data-theme="light"] .project-featured.project-lenos {
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
   .project-featured {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 24px;
     gap: 26px;
   }
 
   .stack-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1553,15 +1564,66 @@ html[data-theme="light"] .project-featured.project-lenos {
   }
 
   .bento-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bento-wide {
     grid-column: span 1;
   }
 
+  .project-featured {
+    padding: 18px;
+    gap: 22px;
+  }
+
+  .project-visual {
+    padding: 13px;
+  }
+
+  .lenos-mini {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .lenos-profile-box {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .lenos-profile-sub {
+    white-space: normal;
+  }
+
+  .lenos-launch-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .lenos-status-text {
+    white-space: normal;
+  }
+
+  .lenos-play-btn {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
   .project-metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .metric-chip {
+    padding: 9px 8px;
+  }
+
+  .metric-chip strong {
+    font-size: 0.84rem;
+  }
+
+  .metric-chip span {
+    font-size: 0.68rem;
   }
 
   .project-actions {
@@ -1584,5 +1646,11 @@ html[data-theme="light"] .project-featured.project-lenos {
   .ft-mini-row {
     grid-template-columns: 1.3fr 0.72fr 0.72fr 0.82fr;
     font-size: 0.73rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .project-metrics {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
