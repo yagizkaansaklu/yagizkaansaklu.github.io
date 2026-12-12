@@ -1,859 +1,619 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-  <title>Yağız Kaan Şaklu · r3linex</title>
-  <!-- SEO meta -->
-  <meta name="description" content="- Yağız Kaan Şaklu - r3linex">
-  <meta name="keywords" content="yağız kaan şaklu, r3linex, relinex, kaan şaklu, şaklu, relDiscord, lenos craft">
-  <meta name="author" content="Yağız Kaan Şaklu">
-  <meta name="robots" content="index, follow">
-  <meta name="google-site-verification" content="tjZqOQwichUp5UQ8kCGLKLR1mxareSZTmctHWhAIrrs" />
-  <!-- Open Graph -->
-  <meta property="og:title" content="Yağız Kaan Şaklu · r3linex">
-  <meta property="og:description" content="Amatör yazılım geliştirici.">
-  <meta property="og:url" content="https://yagizkaansaklu.github.io">
-  <meta property="og:type" content="website">
-  <!-- Canonical -->
-  <link rel="canonical" href="https://yagizkaansaklu.github.io">
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%238a2be2'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23ffffff' font-family='Arial'%3EY%3C/text%3E%3C/svg%3E">
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yağız Kaan — Yazılım Geliştirici &amp; Kişisel Portfolyo</title>
+  <meta
+    name="description"
+    content="Yağız Kaan Saklu'nun kişisel web sitesi. FinanceTracker ve diğer açık kaynak masaüstü & web projeleri."
+  />
+  <meta name="theme-color" content="#09080f" />
 
-    :root {
-      --purple-deep: #08060d;
-      --purple-dark: #130f1e;
-      --purple-primary: #a78bfa;
-      --purple-light: #d8c8ff;
-      --purple-glow: rgba(167, 139, 255, 0.35);
-      --bg-card: #0b0a11;
-      --bg-card-alt: #0e0c16;
-      --text-light: #eee9fb;
-      --text-dim: #8d84ab;
-      --border-dim: #201a2c;
-      --grid-line: rgba(167, 139, 255, 0.06);
-      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-      --font-display: 'Space Grotesk', sans-serif;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-    }
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0a12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23a855f7' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='28' fill='%23a855f7'%3EK%3C/text%3E%3C/svg%3E"
+  />
 
-    html {
-      background: #050408;
-    }
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
-    body {
-      font-family: var(--font-display);
-      background-color: #050408;
-      background-image:
-        radial-gradient(ellipse 900px 520px at 12% -8%, rgba(167, 139, 255, 0.22), transparent 62%),
-        radial-gradient(ellipse 700px 480px at 92% 6%, rgba(167, 139, 255, 0.10), transparent 60%);
-      background-attachment: fixed;
-      color: var(--text-light);
-      line-height: 1.6;
-      scroll-behavior: smooth;
-      opacity: 0;
-      animation: fadeIn 0.4s ease forwards;
-      overflow-x: hidden;
-      width: 100%;
-      position: relative;
-    }
+  <link rel="stylesheet" href="styles.css" />
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 46px 46px;
-      -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, black 30%, transparent 100%);
-      mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, black 30%, transparent 100%);
-    }
-
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    /* Custom scrollbar (purple tones) */
-    ::-webkit-scrollbar {
-      width: 10px;
-      background: #060509;
-    }
-    ::-webkit-scrollbar-track {
-      background: #060509;
-      border-left: 1px solid var(--border-dim);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #45327a;
-      border-radius: 20px;
-      border: 2px solid #060509;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--purple-primary);
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      width: 100%;
-    }
-
-    /* header */
-    header {
-      padding: 1.2rem 0;
-      position: sticky;
-      top: 0;
-      background-color: rgba(5, 4, 8, 0.75);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      z-index: 100;
-      border-bottom: 1px solid var(--border-dim);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      font-family: var(--font-mono);
-      font-size: 1.9rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #d6b0ff, var(--purple-primary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -1px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.2rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      font-family: var(--font-mono);
-      text-decoration: none;
-      font-weight: 500;
-      color: var(--text-dim);
-      transition: 0.2s;
-      font-size: 0.92rem;
-      letter-spacing: 0.2px;
-      position: relative;
-    }
-    .nav-links a::before {
-      content: '#';
-      color: var(--purple-primary);
-      opacity: 0.7;
-      margin-right: 2px;
-    }
-    .nav-links a:hover {
-      color: var(--purple-light);
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0%;
-      height: 2px;
-      background: var(--purple-primary);
-      transition: 0.2s;
-    }
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-    .talk-btn {
-      font-family: var(--font-mono);
-      background: rgba(167, 139, 255, 0.06);
-      border: 1.5px solid var(--purple-primary);
-      padding: 0.5rem 1.3rem;
-      border-radius: var(--radius-sm);
-      color: var(--purple-light) !important;
-      font-weight: 600;
-      transition: 0.3s !important;
-    }
-    .talk-btn::before {
-      content: none;
-    }
-    .talk-btn:hover {
-      background: var(--purple-primary);
-      color: #050408 !important;
-      box-shadow: 0 0 18px var(--purple-glow);
-    }
-    .talk-btn::after {
-      display: none;
-    }
-
-    /* hero typing */
-    .hero {
-      padding: 5rem 0 3rem;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 3rem;
-    }
-    .hero-content {
-      flex: 1 1 500px;
-    }
-    .hero-greeting {
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      color: var(--purple-light);
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .hero-greeting::before {
-      content: '$';
-      color: var(--purple-primary);
-      font-weight: 700;
-    }
-    .hero-name {
-      font-family: var(--font-mono);
-      font-size: clamp(2.1rem, 6vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1.2rem;
-      min-height: 6rem;
-      letter-spacing: -1px;
-    }
-    .static-part {
-      color: #ffffff;
-    }
-    .dynamic-part {
-      background: linear-gradient(135deg, #cba6ff, #a66eff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      border-right: 3px solid var(--purple-primary);
-      padding-right: 5px;
-      animation: blinkCursor 0.7s step-end infinite;
-    }
-    @keyframes blinkCursor {
-      0%, 100% { border-color: var(--purple-primary); }
-      50% { border-color: transparent; }
-    }
-
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--text-dim);
-      max-width: 600px;
-      margin-bottom: 2rem;
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border-dim);
-      border-left: 3px solid var(--purple-primary);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      padding: 1rem 1.4rem;
-      position: relative;
-    }
-    .hero-desc::before {
-      content: '//';
-      font-family: var(--font-mono);
-      color: var(--purple-primary);
-      margin-right: 8px;
-      opacity: 0.8;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      font-family: var(--font-mono);
-      background: var(--purple-primary);
-      color: #05040a;
-      font-weight: 600;
-      padding: 0.9rem 2.2rem;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid transparent;
-      transition: 0.25s;
-      box-shadow: 0 5px 22px rgba(167, 139, 255, 0.28);
-    }
-    .btn-primary:hover {
-      background: transparent;
-      border-color: var(--purple-primary);
-      color: var(--purple-light);
-      box-shadow: 0 0 25px var(--purple-glow);
-    }
-    /* Tiklama animasyonu */
-    .btn-primary:active {
-      transform: scale(0.95);
-      transition: transform 0.1s;
-    }
-    .social-in {
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-    }
-    .social-in a {
-      color: var(--text-dim);
-      font-size: 1.5rem;
-      transition: 0.2s;
-    }
-    .social-in a:hover {
-      color: var(--purple-primary);
-      transform: translateY(-3px);
-    }
-    .github-icon {
-      background: var(--bg-card);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--purple-primary);
-      color: var(--purple-light);
-      font-size: 1.4rem !important;
-      text-decoration: none;
-    }
-
-    .hero-visual {
-      position: relative;
-    }
-    .hero-visual::before {
-      content: '';
-      position: absolute;
-      inset: 12%;
-      border: 1px solid var(--border-dim);
-      border-radius: var(--radius-lg);
-      background:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-      background-size: 20px 20px;
-      opacity: 0.7;
-    }
-
-    /* works */
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 2.5rem;
-      font-weight: 600;
-      margin: 3rem 0 2rem;
-      position: relative;
-      display: inline-block;
-    }
-    .section-title::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -8px;
-      width: 60%;
-      height: 3px;
-      background: linear-gradient(90deg, var(--purple-primary), transparent);
-      border-radius: 4px;
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.6rem;
-      margin: 3rem 0 4rem;
-    }
-    .project-card {
-      background: var(--bg-card-alt);
-      border-radius: var(--radius-md);
-      padding: 1.9rem 1.7rem;
-      border: 1px solid var(--border-dim);
-      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      position: relative;
-      overflow: hidden;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--purple-primary), transparent 75%);
-      opacity: 0.7;
-    }
-    .project-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--purple-primary);
-      box-shadow: 0 25px 35px -18px rgba(167, 139, 255, 0.3);
-    }
-    .project-icon {
-      font-size: 2rem;
-      color: var(--purple-primary);
-      margin-bottom: 1.2rem;
-    }
-    .project-title {
-      font-family: var(--font-mono);
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      color: white;
-    }
-    .project-desc {
-      color: var(--text-dim);
-      font-size: 0.95rem;
-      margin-bottom: 1.8rem;
-      line-height: 1.5;
-    }
-    .project-links {
-      display: flex;
-      gap: 1rem;
-    }
-    .project-links a {
-      font-family: var(--font-mono);
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.2s;
-      background: rgba(255, 255, 255, 0.02);
-      padding: 0.35rem 0.9rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-dim);
-    }
-    .project-links a::before {
-      content: '[';
-      color: var(--purple-primary);
-      opacity: 0.7;
-    }
-    .project-links a::after {
-      content: ']';
-      color: var(--purple-primary);
-      opacity: 0.7;
-    }
-    .project-links a i {
-      color: var(--purple-light);
-    }
-    .project-links a:hover {
-      background: rgba(167, 139, 255, 0.1);
-      border-color: var(--purple-primary);
-      color: white;
-    }
-
-    /* about & contact */
-    .about-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 2.4rem;
-      border: 1px solid var(--border-dim);
-      margin: 3rem 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .about-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--purple-primary), transparent);
-    }
-    .contact-area {
-      padding: 4rem 0;
-    }
-    .contact-card {
-      background: linear-gradient(155deg, #0b0812, #030204);
-      border-radius: var(--radius-lg);
-      padding: 3.4rem;
-      border: 1px solid #362450;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .contact-card::before {
-      content: '';
-      position: absolute;
-      inset: -40% -10% auto -10%;
-      height: 60%;
-      background: radial-gradient(ellipse at center, rgba(167, 139, 255, 0.18), transparent 70%);
-      pointer-events: none;
-    }
-
-    /* footer expanded */
-    footer {
-      background: #040308;
-      border-top: 1px solid var(--border-dim);
-      margin-top: 5rem;
-      padding: 3rem 0 2rem;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1.5fr;
-      gap: 3rem;
-      align-items: start;
-    }
-    .footer-col p {
-      color: #7a7096;
-      margin: 1rem 0 1.5rem;
-      max-width: 260px;
-      font-size: 0.95rem;
-    }
-    .footer-logo {
-      font-family: var(--font-mono);
-      font-size: 2rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--purple-primary), var(--purple-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .social-links {
-      display: flex;
-      gap: 1.2rem;
-    }
-    .social-links a {
-      color: #8f85ac;
-      font-size: 1.4rem;
-      transition: 0.2s;
-    }
-    .social-links a:hover {
-      color: var(--purple-primary);
-    }
-    .footer-col h4 {
-      font-family: var(--font-mono);
-      color: white;
-      font-size: 1.05rem;
-      margin-bottom: 1.2rem;
-      letter-spacing: 0.4px;
-    }
-    .footer-col h4::before {
-      content: '// ';
-      color: var(--purple-primary);
-    }
-    .footer-col ul {
-      list-style: none;
-    }
-    .footer-col ul li {
-      margin-bottom: 0.8rem;
-    }
-    .footer-col ul li a {
-      color: #8f85ac;
-      text-decoration: none;
-      transition: 0.2s;
-    }
-    .footer-col ul li a:hover {
-      color: var(--purple-light);
-      padding-left: 5px;
-    }
-    .copyright {
-      grid-column: span 3;
-      text-align: center;
-      color: #55506f;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border-dim);
-      padding-top: 2rem;
-      margin-top: 2rem;
-    }
-
-    /* Mobil iyileştirmeler */
-    @media (max-width: 800px) {
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .copyright { grid-column: span 2; }
-    }
-    @media (max-width: 700px) {
-      .hero {
-        flex-direction: column;
-        text-align: center;
-        gap: 1.5rem;
-      }
-      .hero-greeting {
-        justify-content: center;
-      }
-      .hero-desc {
-        text-align: left;
-        max-width: 100%;
-      }
-      .hero-actions {
-        justify-content: center;
-      }
-      .nav-links {
-        gap: 1rem;
-      }
-      .talk-btn {
-        padding: 0.4rem 1rem;
-      }
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    @media (max-width: 550px) {
-      .container { padding: 0 1.2rem; }
-      .header-inner {
-        flex-direction: column;
-        gap: 0.8rem;
-      }
-      .nav-links {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .hero-name {
-        font-size: 2rem;
-        min-height: 5rem;
-      }
-      .hero-desc {
-        font-size: 1rem;
-      }
-      .btn-primary {
-        padding: 0.7rem 1.5rem;
-        font-size: 0.9rem;
-      }
-      .github-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 1.2rem !important;
-      }
-      .section-title {
-        font-size: 2rem;
-      }
-      .project-card {
-        padding: 1.5rem;
-      }
-      .project-title {
-        font-size: 1.2rem;
-      }
-      .about-card {
-        padding: 1.5rem;
-      }
-      .contact-card {
-        padding: 2rem 1rem;
-        border-radius: var(--radius-md);
-      }
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        text-align: center;
-      }
-      .footer-col p {
-        max-width: 100%;
-      }
-      .social-links {
-        justify-content: center;
-      }
-      .copyright {
-        grid-column: span 1;
-      }
-    }
-    /* extra */
-    .inline-icon {
-      margin-right: 6px;
-    }
-  </style>
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("yk-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <header>
-    <div class="container header-inner">
-      <img src="img/logo.png" alt="Logo" width="170" height="30">
-      <nav class="nav-links">
-        <a href="#works">Works</a>
-        <a href="#about">About</a>
-        <a href="#contact" class="talk-btn">Let's Talk</a>
+  <!-- Top scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Subtle background atmosphere -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Ana sayfaya dön">
+        <span class="brand-mark">K</span>
+        <span class="brand-text">yağız kaan<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#projeler" class="nav-link">Projeler</a>
+        <a href="#hakkimda" class="nav-link">Hakkımda</a>
+        <a href="#yetenekler" class="nav-link">Teknolojiler</a>
+        <a href="#iletisim" class="nav-link">İletişim</a>
       </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://github.com/yagizkaansaklu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn"
+          aria-label="GitHub Profili"
+          title="GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+              fill="currentColor"
+              stroke="none"
+            />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Temayı değiştir"
+          title="Açık / Koyu Tema"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Menüyü aç"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#projeler" class="mobile-nav-link">Projeler</a>
+      <a href="#hakkimda" class="mobile-nav-link">Hakkımda</a>
+      <a href="#yetenekler" class="mobile-nav-link">Teknolojiler</a>
+      <a href="#iletisim" class="mobile-nav-link">İletişim</a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO with typing animation -->
-    <section class="container hero">
-      <div class="hero-content" data-aos="fade-right" data-aos-duration="700">
-        <div class="hero-greeting">
-          <i class="fa-regular fa-hand-peace" style="color: #a78bfa;"></i> Hi there,
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Açık kaynak projeler geliştiriyor</span>
+          </div>
+
+          <h1 class="hero-title">
+            Merhaba, ben <span class="accent-text">Yağız Kaan</span>.<br />
+            Sade ve hızlı yazılımlar üretiyorum.
+          </h1>
+
+          <p class="hero-subtitle">
+            Günlük kullanımı kolaylaştıran, sistem kaynaklarını yormayan masaüstü araçları ve modern
+            web arayüzleri geliştiriyorum. Gereksiz karmaşadan uzak, net ve işlevsel ürünler
+            tasarlamaya odaklanıyorum.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projeler" class="btn btn-primary">
+              <span>Projelerimi Gör</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#iletisim" class="btn btn-secondary">
+              <span>İletişime Geç</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <span class="meta-label">Odak</span>
+              <span class="meta-value">Masaüstü &amp; Web Araçları</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">Güncel Proje</span>
+              <span class="meta-value">FinanceTracker v1.0.1</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-label">Yaklaşım</span>
+              <span class="meta-value">Açık Kaynak · Minimal</span>
+            </div>
+          </div>
         </div>
-        <h1 class="hero-name">
-          <span class="static-part">I'm<span style="color:transparent;"> </span></span>
-          <span class="dynamic-part" id="typing-name"></span>
-        </h1>
-        <p class="hero-desc">
-          I’m an independent developer building small projects and constantly improving my skills.
-        </p>
-        <div class="hero-actions">
-          <a href="#works" class="btn-primary"><span>See My Works</span> <i class="fa-solid fa-arrow-right"></i></a>
-          <div class="social-in">
-            <a href="https://github.com/yagizkaansaklu" target="_blank" class="github-icon" title="GitHub">
-              <i class="fa-brands fa-github"></i>
+
+        <!-- Developer Snapshot Card -->
+        <aside class="hero-card reveal" aria-label="Geliştirici özeti">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">kaan@workspace ~ profile.json</span>
+          </div>
+          <div class="code-body">
+            <pre><code><span class="c-punct">{</span>
+  <span class="c-key">"isim"</span><span class="c-punct">:</span> <span class="c-str">"Yağız Kaan Saklu"</span><span class="c-punct">,</span>
+  <span class="c-key">"github"</span><span class="c-punct">:</span> <span class="c-str">"@yagizkaansaklu"</span><span class="c-punct">,</span>
+  <span class="c-key">"odak"</span><span class="c-punct">: [</span>
+    <span class="c-str">"Masaüstü Uygulamaları"</span><span class="c-punct">,</span>
+    <span class="c-str">"Web Arayüzleri"</span><span class="c-punct">,</span>
+    <span class="c-str">"Hafif Sistem Araçları"</span>
+  <span class="c-punct">],</span>
+  <span class="c-key">"aktif_proje"</span><span class="c-punct">:</span> <span class="c-accent">"FinanceTracker"</span><span class="c-punct">,</span>
+  <span class="c-key">"ilkeler"</span><span class="c-punct">: {</span>
+    <span class="c-key">"gereksiz_yuk"</span><span class="c-punct">:</span> <span class="c-bool">false</span><span class="c-punct">,</span>
+    <span class="c-key">"acik_kaynak"</span><span class="c-punct">:</span> <span class="c-bool">true</span>
+  <span class="c-punct">}</span>
+<span class="c-punct">}</span></code></pre>
+          </div>
+          <div class="card-footer-strip">
+            <span class="strip-badge">
+              <span class="pulse-green"></span>
+              MIT Lisanslı Çalışmalar
+            </span>
+            <a
+              href="https://github.com/yagizkaansaklu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="strip-link"
+            >
+              github.com/yagizkaansaklu ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projeler">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Seçili Çalışmalar</span>
+          <h2 class="section-title">Projelerim</h2>
+          <p class="section-desc">
+            Geliştirdiğim ve aktif olarak bakımını yaptığım projeler. Her biri temiz arayüz, düşük
+            kaynak tüketimi ve doğrudan fayda odağıyla tasarlandı.
+          </p>
+        </div>
+
+        <!-- Featured Project: FinanceTracker -->
+        <article class="project-featured spotlight-card reveal">
+          <!-- Interactive Mini Preview of FinanceTracker -->
+          <div class="project-visual">
+            <div class="preview-toolbar">
+              <span class="preview-label">Etkileşimli Önizleme</span>
+              <span class="preview-hint" id="ftPreviewHint">Saf Obsidyen · Sabitli</span>
+            </div>
+
+            <div class="ft-mini" id="ftMiniWidget">
+              <div class="ft-mini-header">
+                <div class="ft-mini-brand">
+                  <img
+                    src="assets/financetracker-logo.png"
+                    alt="FinanceTracker logosu"
+                    width="20"
+                    height="20"
+                  />
+                  <span>FinanceTracker</span>
+                  <span class="ft-mini-live" title="Canlı piyasa verisi"></span>
+                </div>
+                <div class="ft-mini-controls">
+                  <button
+                    type="button"
+                    class="ft-mini-btn"
+                    id="ftMiniThemeBtn"
+                    title="Önizleme temasını değiştir"
+                    aria-label="FinanceTracker önizleme temasını değiştir"
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="ft-mini-btn active"
+                    id="ftMiniPinBtn"
+                    title="Masaüstüne sabitle"
+                    aria-label="Masaüstüne sabitleme durumunu değiştir"
+                  >
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 17v5" />
+                      <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ft-mini-cols">
+                <span>VARLIK</span>
+                <span>ALIŞ</span>
+                <span>SATIŞ</span>
+                <span>DEĞİŞİM</span>
+              </div>
+
+              <div class="ft-mini-rows">
+                <div class="ft-mini-row">
+                  <div class="ft-asset">
+                    <span class="ft-code">USD</span>
+                    <span class="ft-name">ABD Doları</span>
+                  </div>
+                  <span class="ft-num">51,12</span>
+                  <span class="ft-num">51,28</span>
+                  <span class="ft-chg up">+0,29%</span>
+                </div>
+                <div class="ft-mini-row">
+                  <div class="ft-asset">
+                    <span class="ft-code">EUR</span>
+                    <span class="ft-name">Euro</span>
+                  </div>
+                  <span class="ft-num">55,02</span>
+                  <span class="ft-num">55,29</span>
+                  <span class="ft-chg down">-0,95%</span>
+                </div>
+                <div class="ft-mini-row">
+                  <div class="ft-asset">
+                    <span class="ft-code gold">GA</span>
+                    <span class="ft-name">Gram Altın</span>
+                  </div>
+                  <span class="ft-num">6.150</span>
+                  <span class="ft-num">6.243</span>
+                  <span class="ft-chg up">+0,97%</span>
+                </div>
+                <div class="ft-mini-row">
+                  <div class="ft-asset">
+                    <span class="ft-code gold">ÇA</span>
+                    <span class="ft-name">Çeyrek Altın</span>
+                  </div>
+                  <span class="ft-num">10.035</span>
+                  <span class="ft-num">10.335</span>
+                  <span class="ft-chg up">+0,84%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Details & Action Buttons -->
+          <div class="project-info">
+            <div class="project-top-row">
+              <div class="project-brand-badge">
+                <img
+                  src="assets/financetracker-logo.png"
+                  alt=""
+                  width="28"
+                  height="28"
+                  aria-hidden="true"
+                />
+                <span class="badge-featured">Öne Çıkan Proje</span>
+              </div>
+              <span class="project-version">v1.0.1 · Windows 10/11</span>
+            </div>
+
+            <h3 class="project-title">FinanceTracker</h3>
+
+            <p class="project-description">
+              Windows masaüstünüz için tasarlanmış sade, hızlı ve düşük kaynak tüketimli canlı
+              döviz, altın ve gümüş takip aracı. Tarayıcı sekmelerinde kaybolmadan piyasa
+              fiyatlarını anlık takip edin; 8 hazır tema paleti, Acrylic Blur, masaüstüne sabitleme
+              (Win+D koruması) ve SHA-256 doğrulamalı otomatik güncelleme desteği sunar.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric-chip">
+                <strong>~17 MB</strong>
+                <span>RAM Kullanımı</span>
+              </div>
+              <div class="metric-chip">
+                <strong>0</strong>
+                <span>Harici Paket</span>
+              </div>
+              <div class="metric-chip">
+                <strong>MIT</strong>
+                <span>Açık Kaynak</span>
+              </div>
+            </div>
+
+            <div class="tag-list" aria-label="Kullanılan teknolojiler">
+              <span class="tag">Python</span>
+              <span class="tag">Windows Desktop</span>
+              <span class="tag">Acrylic UI</span>
+              <span class="tag">SHA-256 Updater</span>
+            </div>
+
+            <!-- Required 3 Action Buttons: Website, GitHub Repo, Download -->
+            <div class="project-actions">
+              <a
+                href="https://yagizkaansaklu.github.io/FinanceTracker/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Website</span>
+              </a>
+
+              <a
+                href="https://github.com/yagizkaansaklu/FinanceTracker"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+                <span>GitHub Repo</span>
+              </a>
+
+              <a
+                href="https://github.com/yagizkaansaklu/FinanceTracker/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>İndir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!--
+          Yeni proje eklemek için bu grid içine bir <article class="project-mini-card"> ekleyebilirsiniz.
+        -->
+        <div class="coming-soon-slot reveal">
+          <div class="coming-soon-left">
+            <span class="coming-dot"></span>
+            <div>
+              <h3>Yeni projeler geliştirme aşamasında</h3>
+              <p>Yakında yayınlanacak açık kaynak araçlar ve web projeleri burada yer alacak.</p>
+            </div>
+          </div>
+          <a
+            href="https://github.com/yagizkaansaklu?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+          >
+            Tüm GitHub depolarını gör ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Approach Section -->
+    <section class="section" id="hakkimda">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Hakkımda</span>
+          <h2 class="section-title">Nasıl üretiyorum?</h2>
+          <p class="section-desc">
+            İyi bir yazılımın sadece çalışması değil; açıldığında hafif hissettirmesi, göze hoş
+            gelmesi ve kullanıcının zamanına saygı duyması gerektiğine inanıyorum.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-wide spotlight-card reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <h3>Hafiflik ve Performans Önceliği</h3>
+            <p>
+              Bir masaüstü aracının yüzlerce megabayt RAM tüketmesi gerekmiyor. İhtiyaç kadar
+              bağımlılık, temiz mimari ve doğrudan amaca hizmet eden kod yapısıyla hızlı açılan,
+              sessiz çalışan uygulamalar geliştiriyorum.
+            </p>
+          </div>
+
+          <div class="bento-card spotlight-card reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <h3>Sade Arayüz Tasarımı</h3>
+            <p>
+              Karmaşık menüler yerine ilk bakışta anlaşılır, dengeli tipografi ve özenli
+              mikro-etkileşimler sunan arayüzler kurguluyorum.
+            </p>
+          </div>
+
+          <div class="bento-card spotlight-card reveal">
+            <div class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Şeffaf ve Güvenli</h3>
+            <p>
+              Telemetri, gereksiz arka plan servisleri veya gizli izleme olmadan; doğrulanabilir ve
+              açık kaynak yazılımlar üretiyorum.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills / Tech Stack Section -->
+    <section class="section" id="yetenekler">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">Araç Kutusu</span>
+          <h2 class="section-title">Kullandığım Teknolojiler</h2>
+        </div>
+
+        <div class="stack-grid reveal">
+          <div class="stack-group spotlight-card">
+            <h3 class="stack-heading">Diller</h3>
+            <div class="stack-pills">
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">HTML5 &amp; CSS3</span>
+              <span class="stack-pill">JavaScript</span>
+              <span class="stack-pill">TypeScript</span>
+              <span class="stack-pill">Rust</span>
+            </div>
+          </div>
+
+          <div class="stack-group spotlight-card">
+            <h3 class="stack-heading">Web &amp; Arayüz</h3>
+            <div class="stack-pills">
+              <span class="stack-pill">Modern CSS</span>
+              <span class="stack-pill">Responsive UI</span>
+              <span class="stack-pill">Next.js / React</span>
+              <span class="stack-pill">Tasarım Sistemleri</span>
+            </div>
+          </div>
+
+          <div class="stack-group spotlight-card">
+            <h3 class="stack-heading">Masaüstü &amp; Araçlar</h3>
+            <div class="stack-pills">
+              <span class="stack-pill">Windows API</span>
+              <span class="stack-pill">PyInstaller &amp; Inno Setup</span>
+              <span class="stack-pill">Git &amp; GitHub Actions</span>
+              <span class="stack-pill">GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="iletisim">
+      <div class="container">
+        <div class="contact-card spotlight-card reveal">
+          <div class="contact-copy">
+            <span class="section-eyebrow">İletişim</span>
+            <h2 class="section-title">Bir fikrin veya geri bildirimin mi var?</h2>
+            <p class="section-desc">
+              Projelerim hakkında konuşmak, hata bildirmek, iş birliği yapmak ya da sadece merhaba
+              demek için bana e-posta veya GitHub üzerinden ulaşabilirsin.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="copyEmailBtn"
+              data-email="yagizkaansaklu@gmail.com"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>yagizkaansaklu@gmail.com</span>
+            </button>
+
+            <a href="mailto:yagizkaansaklu@gmail.com" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>E-posta Gönder</span>
+            </a>
+
+            <a
+              href="https://github.com/yagizkaansaklu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+              <span>GitHub</span>
             </a>
           </div>
         </div>
-        <!-- hidden SEO keywords -->
-        <span style="display: none;">r3linex relinex yağız kaan şaklu</span>
-      </div>
-      <div class="hero-visual" data-aos="fade-left" data-aos-duration="700" style="flex:1; min-width:200px; height: 260px; background: radial-gradient(circle at 70% 40%, #3d2557, transparent 70%); border-radius: 50% 50% 30% 70% / 40% 60% 40% 60%;"></div>
-    </section>
-
-    <!-- WORKS (projects) with functional repo/demo links -->
-    <section id="works" class="container">
-      <h2 class="section-title" data-aos="fade-up">Selected Works</h2>
-      <div class="projects-grid">
-        <!-- proje 1 -->
-        <div class="project-card" data-aos="zoom-in-up" data-aos-delay="100">
-          <div class="project-icon"><i class="fa-solid fa-cubes"></i></div>
-          <h3 class="project-title">relDiscord</h3>
-          <p class="project-desc">A modern Minecraft plugin that seamlessly connects your server with Discord.</p>
-          <div class="project-links"> 
-            <a href="https://github.com/reldiscord/reldiscord" target="_blank"><i class="fa-brands fa-github"></i> Repo</a>
-          </div>
-        </div>
-        <!-- proje 2 -->
-        <div class="project-card" data-aos="zoom-in-up" data-aos-delay="200">
-          <div class="project-icon"><i class="fa-solid fa-cloud-moon"></i></div>
-          <h3 class="project-title">PassCase (Archived)</h3>
-          <p class="project-desc">Simple Password Manager For Android.</p>
-          <div class="project-links">
-            <a href="https://github.com/yagizkaansaklu/PassCase" target="_blank"><i class="fa-brands fa-github"></i> Repo</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT (sade) -->
-    <section id="about" class="container">
-      <h2 class="section-title" data-aos="fade-up">About</h2>
-      <div class="about-card" data-aos="fade-up">
-        <p style="color:#d9c7ff; font-size:1.2rem; margin-bottom:1.5rem;">
-          <i class="fa-solid fa-quote-left" style="color:var(--purple-primary); margin-right:10px;"></i> 
-          I’m an amateur developer and I also like making music. I enjoy small projects and learning new things. I do it for fun and to improve myself.
-        <div style="display:flex; gap:2rem; flex-wrap:wrap;">
-          <span><i class="fa-regular fa-envelope" style="color:var(--purple-primary);"></i> yagizkaansaklu@gmail.com</span>
-          <span><i class="fa-brands fa-github"></i> /yagizkaansaklu</span>
-          <span><i class="fa-brands fa-instagram"></i> /yagizkaansaklu</span>
-          <span><i class="fa-brands fa-youtube"></i> /@relinex</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- LET'S TALK -->
-    <section id="contact" class="container contact-area">
-      <div class="contact-card" data-aos="flip-up">
-        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Let's Talk <i class="fa-regular fa-comment-dots" style="color:var(--purple-primary);"></i></h2>
-        <p style="color: #bcb0d9; max-width: 500px; margin: 0 auto 2rem;">You can contact me.</p>
-        <a href="mailto:yagizkaansaklu@gmail.com" class="btn-primary" style="margin-top: 0.5rem; display: inline-flex;"><i class="fa-regular fa-paper-plane"></i> yagizkaansaklu@gmail.com</a>
       </div>
     </section>
   </main>
 
-  <!-- GENİŞLETİLMİŞ FOOTER -->
-  <footer>
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <img src="img/logo.png" alt="Logo" width="170" height="30">
-        <p>I’m an independent developer building small projects and constantly improving my skills.</p>
-        <div class="social-links">
-          <a href="https://github.com/yagizkaansaklu" target="_blank"><i class="fa-brands fa-github"></i></a>
-          <a href="https://youtube.com/@relinex" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://instagram.com/yagizkaansaklu" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" target="_blank"><i class="fa-brands fa-discord"></i></a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Discover</h4>
-        <ul>
-          <li><a href="#works">Works</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Projects</h4>
-        <ul>
-          <li><a href="https://github.com/reldiscord/reldiscord" target="_blank">relDiscord</a></li>
-          <li><a href="https://github.com/yagizkaansaklu/PassCase" target="_blank">PassCase</a></li>
-        </ul>
-      </div>
-      <div class="copyright">
-        <i class="fa-regular fa-copyright"></i> 2026 Yağız Kaan Şaklu · r3linex - All Rights Reserved.
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © <span id="currentYear">2026</span> Yağız Kaan Saklu. Sade HTML, CSS &amp; JS ile hazırlandı.
+      </p>
+      <div class="footer-links">
+        <a href="#projeler">Projeler</a>
+        <a href="https://github.com/yagizkaansaklu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top">Yukarı çık ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- AOS -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init({ duration: 800, once: true, offset: 100 });
-  </script>
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Typewriter effect for "Yağız Kaan Şaklu" -->
-  <script>
-    const nameElement = document.getElementById('typing-name');
-    const names = [
-      "Yağız Kaan Şaklu",
-      "r3linex"
-    ];
-    let nameIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let currentText = '';
-
-    function typeEffect() {
-      const fullName = names[nameIndex];
-      if (isDeleting) {
-        currentText = fullName.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        currentText = fullName.substring(0, charIndex + 1);
-        charIndex++;
-      }
-
-      nameElement.textContent = currentText;
-
-      if (!isDeleting && charIndex === fullName.length) {
-        isDeleting = true;
-        setTimeout(typeEffect, 2000); // bekle
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        nameIndex = (nameIndex + 1) % names.length;
-        setTimeout(typeEffect, 300);
-      } else {
-        const speed = isDeleting ? 60 : 100;
-        setTimeout(typeEffect, speed);
-      }
-    }
-
-    // start typing after page load
-    window.addEventListener('load', () => {
-      setTimeout(typeEffect, 500);
-    });
-  </script>
-
-  <!-- smooth scroll -->
-  <script>
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (href === "#") return;
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

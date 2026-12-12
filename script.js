@@ -1,0 +1,185 @@
+(function () {
+  "use strict";
+
+  const root = document.documentElement;
+
+  /* ---------------------------------------------------------
+     1. Site-wide Dark / Light Theme Toggle
+     --------------------------------------------------------- */
+  const themeToggle = document.getElementById("themeToggle");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("yk-theme", next);
+      } catch (e) {}
+    });
+  }
+
+  /* ---------------------------------------------------------
+     2. Mobile Navigation Drawer
+     --------------------------------------------------------- */
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileNav = document.getElementById("mobileNav");
+
+  if (mobileMenuBtn && mobileNav) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("open");
+      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+      mobileNav.setAttribute("aria-hidden", String(!isOpen));
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        mobileNav.setAttribute("aria-hidden", "true");
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     3. FinanceTracker Interactive Mini Preview
+     --------------------------------------------------------- */
+  const ftWidget = document.getElementById("ftMiniWidget");
+  const ftThemeBtn = document.getElementById("ftMiniThemeBtn");
+  const ftPinBtn = document.getElementById("ftMiniPinBtn");
+  const ftHint = document.getElementById("ftPreviewHint");
+
+  function updateFtHint() {
+    if (!ftHint || !ftWidget || !ftPinBtn) return;
+    const themeLabel = ftWidget.classList.contains("light-mode")
+      ? "Minimal Açık"
+      : "Saf Obsidyen";
+    const pinLabel = ftPinBtn.classList.contains("active") ? "Sabitli" : "Serbest";
+    ftHint.textContent = `${themeLabel} · ${pinLabel}`;
+  }
+
+  if (ftThemeBtn && ftWidget) {
+    ftThemeBtn.addEventListener("click", () => {
+      ftWidget.classList.toggle("light-mode");
+      updateFtHint();
+    });
+  }
+
+  if (ftPinBtn) {
+    ftPinBtn.addEventListener("click", () => {
+      ftPinBtn.classList.toggle("active");
+      updateFtHint();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     4. Copy Email with Toast Notification
+     --------------------------------------------------------- */
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2600);
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = copyEmailBtn.dataset.email || "yagizkaansaklu@gmail.com";
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = email;
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        showToast("E-posta adresi kopyalandı: " + email);
+      } catch (e) {
+        showToast("E-posta: " + email);
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------
+     5. Scroll Progress Bar & Active Section Highlighting
+     --------------------------------------------------------- */
+  const scrollProgress = document.getElementById("scrollProgress");
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function onScroll() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight =
+      document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (scrollProgress && docHeight > 0) {
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      scrollProgress.style.width = pct + "%";
+    }
+
+    let currentId = "";
+    for (const sec of sections) {
+      if (sec.offsetTop - 140 <= scrollTop) {
+        currentId = "#" + sec.id;
+      }
+    }
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === currentId);
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------------------------------------------------
+     6. Scroll Reveal Animations
+     --------------------------------------------------------- */
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("visible"));
+  }
+
+  /* ---------------------------------------------------------
+     7. Subtle Cursor Spotlight on Cards (desktop)
+     --------------------------------------------------------- */
+  const spotlightCards = document.querySelectorAll(".spotlight-card");
+  spotlightCards.forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - rect.left + "px");
+      card.style.setProperty("--my", e.clientY - rect.top + "px");
+    });
+  });
+
+  /* ---------------------------------------------------------
+     8. Footer Current Year
+     --------------------------------------------------------- */
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+})();
