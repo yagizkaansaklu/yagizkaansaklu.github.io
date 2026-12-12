@@ -7,7 +7,7 @@
   <meta name="google-site-verification" content="-Re2TFm4mL8aFlmnlQ1UECLe0b9XQ9Swacr_Y-CMVXY" />
   <meta
     name="description"
-    content="Yağız Kaan Saklu'nun kişisel web sitesi. FinanceTracker ve diğer açık kaynak masaüstü & web projeleri."
+    content="Yağız Kaan Saklu'nun kişisel web sitesi. FinanceTracker, Lenos Launcher ve diğer açık kaynak masaüstü & web projeleri."
   />
   <meta name="theme-color" content="#09080f" />
 
@@ -162,8 +162,8 @@
             </div>
             <div class="meta-divider" aria-hidden="true"></div>
             <div class="meta-item">
-              <span class="meta-label">Güncel Proje</span>
-              <span class="meta-value">FinanceTracker v1.0.1</span>
+              <span class="meta-label">Öne Çıkanlar</span>
+              <span class="meta-value">FinanceTracker · Lenos Launcher</span>
             </div>
             <div class="meta-divider" aria-hidden="true"></div>
             <div class="meta-item">
@@ -190,7 +190,10 @@
     <span class="c-str">"Web Arayüzleri"</span><span class="c-punct">,</span>
     <span class="c-str">"Hafif Sistem Araçları"</span>
   <span class="c-punct">],</span>
-  <span class="c-key">"aktif_proje"</span><span class="c-punct">:</span> <span class="c-accent">"FinanceTracker"</span><span class="c-punct">,</span>
+  <span class="c-key">"aktif_projeler"</span><span class="c-punct">: [</span>
+    <span class="c-accent">"FinanceTracker"</span><span class="c-punct">,</span>
+    <span class="c-accent">"Lenos Launcher"</span>
+  <span class="c-punct">],</span>
   <span class="c-key">"ilkeler"</span><span class="c-punct">: {</span>
     <span class="c-key">"gereksiz_yuk"</span><span class="c-punct">:</span> <span class="c-bool">false</span><span class="c-punct">,</span>
     <span class="c-key">"acik_kaynak"</span><span class="c-punct">:</span> <span class="c-bool">true</span>
@@ -227,8 +230,9 @@
           </p>
         </div>
 
-        <!-- Featured Project: FinanceTracker -->
-        <article class="project-featured spotlight-card reveal">
+        <div class="projects-stack">
+        <!-- Featured Project 1: FinanceTracker -->
+        <article class="project-featured project-gold spotlight-card reveal">
           <!-- Interactive Mini Preview of FinanceTracker -->
           <div class="project-visual">
             <div class="preview-toolbar">
@@ -337,7 +341,7 @@
                 />
                 <span class="badge-featured">Öne Çıkan Proje</span>
               </div>
-              <span class="project-version">v1.0.1 · Windows 10/11</span>
+              <span class="project-version">Windows 10/11</span>
             </div>
 
             <h3 class="project-title">FinanceTracker</h3>
@@ -418,6 +422,210 @@
             </div>
           </div>
         </article>
+
+        <!-- Featured Project 2: Lenos Launcher -->
+        <article class="project-featured project-lenos spotlight-card reveal">
+          <!-- Interactive Mini Preview of Lenos Launcher -->
+          <div class="project-visual">
+            <div class="preview-toolbar">
+              <span class="preview-label">Etkileşimli Önizleme</span>
+              <span class="preview-hint" id="lenosPreviewHint">Fabric · Java 21 Hazır</span>
+            </div>
+
+            <div class="lenos-mini" id="lenosMiniWidget">
+              <div class="lenos-mini-header">
+                <div class="lenos-mini-brand">
+                  <img
+                    src="assets/lenos-icon.png"
+                    alt="Lenos Launcher ikonu"
+                    width="24"
+                    height="24"
+                  />
+                  <span>Lenos Launcher</span>
+                </div>
+                <div class="lenos-mini-user">
+                  <span class="lenos-online-dot" aria-hidden="true"></span>
+                  <span>Offline · Skin Aktif</span>
+                </div>
+              </div>
+
+              <div class="lenos-loaders" role="tablist" aria-label="Mod loader seçimi">
+                <button
+                  type="button"
+                  class="lenos-loader-btn active"
+                  data-loader="Fabric"
+                  data-detail="Minecraft 1.21.4 · Fabric 0.16.10"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Fabric
+                </button>
+                <button
+                  type="button"
+                  class="lenos-loader-btn"
+                  data-loader="Forge"
+                  data-detail="Minecraft 1.21.4 · Forge 54.1.0"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Forge
+                </button>
+                <button
+                  type="button"
+                  class="lenos-loader-btn"
+                  data-loader="NeoForge"
+                  data-detail="Minecraft 1.21.4 · NeoForge 21.4"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  NeoForge
+                </button>
+                <button
+                  type="button"
+                  class="lenos-loader-btn"
+                  data-loader="OptiFine"
+                  data-detail="Minecraft 1.21.4 · OptiFine HD"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  OptiFine
+                </button>
+                <button
+                  type="button"
+                  class="lenos-loader-btn"
+                  data-loader="Vanilla"
+                  data-detail="Minecraft 1.21.4 · Vanilla Release"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Vanilla
+                </button>
+              </div>
+
+              <div class="lenos-profile-box">
+                <div class="lenos-profile-info">
+                  <span class="lenos-profile-title">Survival 1.21.4</span>
+                  <span class="lenos-profile-sub" id="lenosProfileDetail">
+                    Minecraft 1.21.4 · Fabric 0.16.10
+                  </span>
+                </div>
+                <span class="lenos-modrinth-pill">Modrinth</span>
+              </div>
+
+              <div class="lenos-launch-row">
+                <div class="lenos-status-wrap">
+                  <span class="lenos-status-text" id="lenosLaunchStatus">
+                    Otomatik Java 21 algılandı · Başlatmaya hazır
+                  </span>
+                  <div class="lenos-progress-track" aria-hidden="true">
+                    <div class="lenos-progress-fill" id="lenosProgressFill"></div>
+                  </div>
+                </div>
+                <button type="button" class="lenos-play-btn" id="lenosPlayBtn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>OYNA</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Details & Action Buttons -->
+          <div class="project-info">
+            <div class="project-top-row">
+              <div class="project-brand-badge">
+                <img
+                  src="assets/lenos-icon.png"
+                  alt=""
+                  width="30"
+                  height="30"
+                  aria-hidden="true"
+                />
+                <span class="badge-featured">Minecraft Launcher</span>
+              </div>
+              <span class="project-version">Windows · Rust</span>
+            </div>
+
+            <h3 class="project-title">Lenos Launcher</h3>
+
+            <p class="project-description">
+              Rust ve egui ile sıfırdan geliştirilen, tek dosya halinde hızlı açılan modern
+              Minecraft başlatıcısı. Vanilla, Fabric, Forge, NeoForge ve OptiFine çoklu loader
+              desteği, entegre Modrinth mod/modpack mağazası, otomatik Java kurulumu ve dinamik
+              skin destekli offline multiplayer deneyimi sunar.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric-chip">
+                <strong>Rust</strong>
+                <span>Native &amp; Hızlı</span>
+              </div>
+              <div class="metric-chip">
+                <strong>5 Loader</strong>
+                <span>Fabric · Forge · Neo</span>
+              </div>
+              <div class="metric-chip">
+                <strong>Modrinth</strong>
+                <span>Entegre Mağaza</span>
+              </div>
+            </div>
+
+            <div class="tag-list" aria-label="Kullanılan teknolojiler">
+              <span class="tag">Rust</span>
+              <span class="tag">egui / eframe</span>
+              <span class="tag">Tokio Async</span>
+              <span class="tag">Modrinth API</span>
+              <span class="tag">Auto-Java</span>
+            </div>
+
+            <div class="project-actions">
+              <a
+                href="https://yagizkaansaklu.github.io/lenos-launcher/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Website</span>
+              </a>
+
+              <a
+                href="https://github.com/yagizkaansaklu/lenos-launcher"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+                <span>GitHub Repo</span>
+              </a>
+
+              <a
+                href="https://github.com/yagizkaansaklu/lenos-launcher/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>İndir</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        </div>
 
         <!--
           Yeni proje eklemek için bu grid içine bir <article class="project-mini-card"> ekleyebilirsiniz.

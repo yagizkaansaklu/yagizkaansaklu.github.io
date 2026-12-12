@@ -71,6 +71,69 @@
   }
 
   /* ---------------------------------------------------------
+     3b. Lenos Launcher Interactive Mini Preview
+     --------------------------------------------------------- */
+  const lenosLoaderBtns = document.querySelectorAll(".lenos-loader-btn");
+  const lenosProfileDetail = document.getElementById("lenosProfileDetail");
+  const lenosPreviewHint = document.getElementById("lenosPreviewHint");
+  const lenosPlayBtn = document.getElementById("lenosPlayBtn");
+  const lenosLaunchStatus = document.getElementById("lenosLaunchStatus");
+  const lenosProgressFill = document.getElementById("lenosProgressFill");
+  let lenosActiveLoader = "Fabric";
+  let lenosLaunchTimers = [];
+
+  lenosLoaderBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      lenosLoaderBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      lenosActiveLoader = btn.dataset.loader || "Fabric";
+      if (lenosProfileDetail && btn.dataset.detail) {
+        lenosProfileDetail.textContent = btn.dataset.detail;
+      }
+      if (lenosPreviewHint) {
+        lenosPreviewHint.textContent = `${lenosActiveLoader} · Java 21 Hazır`;
+      }
+      if (lenosLaunchStatus && !lenosPlayBtn?.disabled) {
+        lenosLaunchStatus.textContent = `${lenosActiveLoader} profili seçildi · Başlatmaya hazır`;
+      }
+    });
+  });
+
+  if (lenosPlayBtn && lenosLaunchStatus && lenosProgressFill) {
+    lenosPlayBtn.addEventListener("click", () => {
+      lenosLaunchTimers.forEach((id) => clearTimeout(id));
+      lenosLaunchTimers = [];
+
+      lenosPlayBtn.disabled = true;
+      lenosPlayBtn.querySelector("span").textContent = "HAZIRLANIYOR";
+      lenosLaunchStatus.textContent = `Java 21 & ${lenosActiveLoader} doğrulanıyor...`;
+      lenosProgressFill.style.width = "45%";
+
+      lenosLaunchTimers.push(
+        setTimeout(() => {
+          lenosLaunchStatus.textContent = "Kütüphaneler & skin önbelleği hazır ✓";
+          lenosProgressFill.style.width = "100%";
+          lenosPlayBtn.querySelector("span").textContent = "HAZIR ✓";
+        }, 700)
+      );
+
+      lenosLaunchTimers.push(
+        setTimeout(() => {
+          lenosPlayBtn.disabled = false;
+          lenosPlayBtn.querySelector("span").textContent = "OYNA";
+          lenosProgressFill.style.width = "0%";
+          lenosLaunchStatus.textContent = `${lenosActiveLoader} profili hazır · Başlatmak için OYNA'ya tıkla`;
+        }, 2400)
+      );
+    });
+  }
+
+  /* ---------------------------------------------------------
      4. Copy Email with Toast Notification
      --------------------------------------------------------- */
   const copyEmailBtn = document.getElementById("copyEmailBtn");
