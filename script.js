@@ -2,49 +2,276 @@
   "use strict";
 
   const root = document.documentElement;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------------------------------------------------
+     Helper: Accessible Horizontal Tablist Arrow Navigation
+     --------------------------------------------------------- */
+  function bindTablistKeyboard(tablistEl) {
+    if (!tablistEl) return;
+    const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+
+    tablistEl.addEventListener("keydown", (e) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        tabs[nextIdx].click();
+      }
+    });
+  }
 
   /* ---------------------------------------------------------
      1. Site-wide Dark / Light Theme Toggle
      --------------------------------------------------------- */
   const themeToggle = document.getElementById("themeToggle");
+
+  function toggleSiteTheme() {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("yk-theme", next);
+    } catch (e) {}
+    return next;
+  }
+
   if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("yk-theme", next);
-      } catch (e) {}
-    });
+    themeToggle.addEventListener("click", toggleSiteTheme);
   }
 
   /* ---------------------------------------------------------
      2. Mobile Navigation Drawer
      --------------------------------------------------------- */
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const mobileNav = document.getElementById("mobileNav");
+  const mobileDrawer = document.getElementById("mobileDrawer");
 
-  if (mobileMenuBtn && mobileNav) {
+  function closeMobileDrawer() {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileDrawer.hidden = true;
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.toggle("open");
-      mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
-      mobileNav.setAttribute("aria-hidden", String(!isOpen));
+      const willOpen = mobileDrawer.hidden;
+      mobileDrawer.hidden = !willOpen;
+      mobileMenuBtn.setAttribute("aria-expanded", String(willOpen));
     });
 
-    mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileNav.classList.remove("open");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-        mobileNav.setAttribute("aria-hidden", "true");
-      });
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileDrawer);
     });
   }
 
   /* ---------------------------------------------------------
-     3. FinanceTracker Interactive Mini Preview
+     3. Toast Notification & Email Copy Helper
+     --------------------------------------------------------- */
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2600);
+  }
+
+  async function copyOwnerEmail() {
+    const email = copyEmailBtn?.dataset.email || "yagizkaansaklu@gmail.com";
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = email;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      showToast("E-posta adresi kopyalandı: " + email);
+    } catch (e) {
+      showToast("E-posta: " + email);
+    }
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", copyOwnerEmail);
+  }
+
+  /* ---------------------------------------------------------
+     4. Accessible Command Palette (Ctrl+K / Cmd+K)
+     --------------------------------------------------------- */
+  const cmdTrigger = document.getElementById("cmdTrigger");
+  const cmdBackdrop = document.getElementById("cmdBackdrop");
+  const cmdInput = document.getElementById("cmdInput");
+  const cmdCloseBtn = document.getElementById("cmdCloseBtn");
+  const cmdList = document.getElementById("cmdList");
+  const cmdItems = cmdList ? Array.from(cmdList.querySelectorAll(".cmd-item")) : [];
+  let lastFocusedBeforeCmd = null;
+  let cmdActiveIndex = 0;
+
+  function getVisibleCmdItems() {
+    return cmdItems.filter((item) => !item.hidden);
+  }
+
+  function highlightCmdItem(index) {
+    const visible = getVisibleCmdItems();
+    cmdItems.forEach((item) => item.classList.remove("focused"));
+    if (!visible.length) return;
+    cmdActiveIndex = (index + visible.length) % visible.length;
+    visible[cmdActiveIndex].classList.add("focused");
+    visible[cmdActiveIndex].scrollIntoView({ block: "nearest" });
+  }
+
+  function openCmdPalette() {
+    if (!cmdBackdrop) return;
+    lastFocusedBeforeCmd = document.activeElement;
+    cmdBackdrop.hidden = false;
+    if (cmdInput) {
+      cmdInput.value = "";
+      filterCmdItems("");
+      cmdInput.focus();
+    }
+    highlightCmdItem(0);
+  }
+
+  function closeCmdPalette() {
+    if (!cmdBackdrop || cmdBackdrop.hidden) return;
+    cmdBackdrop.hidden = true;
+    if (lastFocusedBeforeCmd && typeof lastFocusedBeforeCmd.focus === "function") {
+      lastFocusedBeforeCmd.focus();
+    }
+  }
+
+  function filterCmdItems(query) {
+    const q = query.trim().toLowerCase();
+    cmdItems.forEach((item) => {
+      const text = item.textContent.toLowerCase();
+      item.hidden = q.length > 0 && !text.includes(q);
+    });
+    highlightCmdItem(0);
+  }
+
+  function runCmdItem(item) {
+    if (!item) return;
+    const action = item.dataset.action;
+    closeCmdPalette();
+
+    if (action === "jump" && item.dataset.target) {
+      // Ensure filter shows all projects if jumping to one
+      const allBtn = document.querySelector('.filter-pill[data-filter="all"]');
+      if (allBtn && !allBtn.classList.contains("active")) {
+        allBtn.click();
+      }
+      const targetEl = document.querySelector(item.dataset.target);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      }
+    } else if (action === "theme") {
+      const mode = toggleSiteTheme();
+      showToast(mode === "light" ? "Açık tema etkinleştirildi" : "Koyu tema etkinleştirildi");
+    } else if (action === "copy-email") {
+      copyOwnerEmail();
+    } else if (action === "external" && item.dataset.url) {
+      window.open(item.dataset.url, "_blank", "noopener,noreferrer");
+    }
+  }
+
+  if (cmdTrigger) {
+    cmdTrigger.addEventListener("click", openCmdPalette);
+  }
+  if (cmdCloseBtn) {
+    cmdCloseBtn.addEventListener("click", closeCmdPalette);
+  }
+  if (cmdBackdrop) {
+    cmdBackdrop.addEventListener("click", (e) => {
+      if (e.target === cmdBackdrop) closeCmdPalette();
+    });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => filterCmdItems(cmdInput.value));
+  }
+  cmdItems.forEach((item) => {
+    item.addEventListener("click", () => runCmdItem(item));
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdBackdrop?.hidden) openCmdPalette();
+      else closeCmdPalette();
+      return;
+    }
+
+    if (cmdBackdrop && !cmdBackdrop.hidden) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmdPalette();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        highlightCmdItem(cmdActiveIndex + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        highlightCmdItem(cmdActiveIndex - 1);
+      } else if (e.key === "Enter") {
+        const visible = getVisibleCmdItems();
+        if (visible[cmdActiveIndex]) {
+          e.preventDefault();
+          runCmdItem(visible[cmdActiveIndex]);
+        }
+      }
+    }
+  });
+
+  /* ---------------------------------------------------------
+     5. Project Category Filter Bar
+     --------------------------------------------------------- */
+  const filterTablist = document.querySelector(".filter-pills");
+  const filterBtns = document.querySelectorAll(".filter-pill");
+  const showcaseCards = document.querySelectorAll(".showcase-card");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.filter || "all";
+      filterBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      showcaseCards.forEach((card) => {
+        const match = cat === "all" || card.dataset.category === cat;
+        card.hidden = !match;
+      });
+    });
+  });
+  bindTablistKeyboard(filterTablist);
+
+  /* ---------------------------------------------------------
+     6a. FinanceTracker Interactive Mini Preview
      --------------------------------------------------------- */
   const ftWidget = document.getElementById("ftMiniWidget");
   const ftThemeBtn = document.getElementById("ftMiniThemeBtn");
   const ftPinBtn = document.getElementById("ftMiniPinBtn");
+  const ftRefreshBtn = document.getElementById("ftMiniRefreshBtn");
+  const ftRows = document.getElementById("ftMiniRows");
   const ftHint = document.getElementById("ftPreviewHint");
 
   function updateFtHint() {
@@ -58,21 +285,38 @@
 
   if (ftThemeBtn && ftWidget) {
     ftThemeBtn.addEventListener("click", () => {
-      ftWidget.classList.toggle("light-mode");
+      const isLight = ftWidget.classList.toggle("light-mode");
+      ftThemeBtn.setAttribute("aria-pressed", String(isLight));
       updateFtHint();
     });
   }
 
   if (ftPinBtn) {
     ftPinBtn.addEventListener("click", () => {
-      ftPinBtn.classList.toggle("active");
+      const isPinned = ftPinBtn.classList.toggle("active");
+      ftPinBtn.setAttribute("aria-pressed", String(isPinned));
       updateFtHint();
     });
   }
 
+  if (ftRefreshBtn && ftRows) {
+    ftRefreshBtn.addEventListener("click", () => {
+      ftRefreshBtn.classList.remove("spinning");
+      void ftRefreshBtn.offsetWidth;
+      ftRefreshBtn.classList.add("spinning");
+      ftRows.classList.add("pulsed");
+      if (ftHint) ftHint.textContent = "Canlı kurlar güncellendi ✓";
+      setTimeout(() => {
+        ftRows.classList.remove("pulsed");
+        updateFtHint();
+      }, 1100);
+    });
+  }
+
   /* ---------------------------------------------------------
-     3b. Lenos Launcher Interactive Mini Preview
+     6b. Lenos Launcher Interactive Mini Preview
      --------------------------------------------------------- */
+  const lenosTablist = document.querySelector(".lenos-loaders");
   const lenosLoaderBtns = document.querySelectorAll(".lenos-loader-btn");
   const lenosProfileDetail = document.getElementById("lenosProfileDetail");
   const lenosPreviewHint = document.getElementById("lenosPreviewHint");
@@ -103,6 +347,7 @@
       }
     });
   });
+  bindTablistKeyboard(lenosTablist);
 
   if (lenosPlayBtn && lenosLaunchStatus && lenosProgressFill) {
     lenosPlayBtn.addEventListener("click", () => {
@@ -134,8 +379,9 @@
   }
 
   /* ---------------------------------------------------------
-     3c. YouTube Music Desktop Interactive Multi-Screen Preview
+     6c. YouTube Music Desktop Interactive Multi-Screen Preview
      --------------------------------------------------------- */
+  const ytmTablist = document.querySelector(".ytm-screen-tabs");
   const ytmWidget = document.getElementById("ytmMiniWidget");
   const ytmPreviewHint = document.getElementById("ytmPreviewHint");
   const ytmScreenTabs = document.querySelectorAll(".ytm-screen-tab");
@@ -168,6 +414,7 @@
       }
     });
   });
+  bindTablistKeyboard(ytmTablist);
 
   ytmTrackBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -196,51 +443,11 @@
   }
 
   /* ---------------------------------------------------------
-     4. Copy Email with Toast Notification
+     7. Scroll Progress Bar & Active Dock Link Highlighting
      --------------------------------------------------------- */
-  const copyEmailBtn = document.getElementById("copyEmailBtn");
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-
-  function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove("show");
-    }, 2600);
-  }
-
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener("click", async () => {
-      const email = copyEmailBtn.dataset.email || "yagizkaansaklu@gmail.com";
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const temp = document.createElement("textarea");
-          temp.value = email;
-          temp.style.position = "fixed";
-          temp.style.opacity = "0";
-          document.body.appendChild(temp);
-          temp.select();
-          document.execCommand("copy");
-          document.body.removeChild(temp);
-        }
-        showToast("E-posta adresi kopyalandı: " + email);
-      } catch (e) {
-        showToast("E-posta: " + email);
-      }
-    });
-  }
-
-  /* ---------------------------------------------------------
-     5. Scroll Progress Bar & Active Section Highlighting
-     --------------------------------------------------------- */
-  const scrollProgress = document.getElementById("scrollProgress");
-  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = navLinks
+  const scrollBar = document.getElementById("scrollBar");
+  const dockLinks = Array.from(document.querySelectorAll(".dock-link"));
+  const sections = dockLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
 
@@ -248,18 +455,19 @@
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight =
       document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    if (scrollProgress && docHeight > 0) {
+
+    if (scrollBar && docHeight > 0) {
       const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-      scrollProgress.style.width = pct + "%";
+      scrollBar.style.width = pct + "%";
     }
 
     let currentId = "";
     for (const sec of sections) {
-      if (sec.offsetTop - 140 <= scrollTop) {
+      if (sec.offsetTop - 160 <= scrollTop) {
         currentId = "#" + sec.id;
       }
     }
-    navLinks.forEach((link) => {
+    dockLinks.forEach((link) => {
       link.classList.toggle("active", link.getAttribute("href") === currentId);
     });
   }
@@ -268,20 +476,22 @@
   onScroll();
 
   /* ---------------------------------------------------------
-     6. Scroll Reveal Animations
+     8. Staggered Scroll Reveal (Respects Reduced Motion)
      --------------------------------------------------------- */
   const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        entries.forEach((entry, i) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
+            setTimeout(() => {
+              entry.target.classList.add("visible");
+            }, Math.min(i * 55, 220));
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -28px 0px" }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
@@ -289,20 +499,34 @@
   }
 
   /* ---------------------------------------------------------
-     7. Subtle Cursor Spotlight on Cards (desktop)
+     9. Subtle Cursor Spotlight on Bento & Showcase Cards
      --------------------------------------------------------- */
-  const spotlightCards = document.querySelectorAll(".spotlight-card");
-  spotlightCards.forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - rect.left + "px");
-      card.style.setProperty("--my", e.clientY - rect.top + "px");
+  if (!prefersReducedMotion) {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", e.clientX - rect.left + "px");
+        card.style.setProperty("--my", e.clientY - rect.top + "px");
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     10. Back-to-Top Smooth Scroll & Footer Current Year
+     --------------------------------------------------------- */
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+      if (history.replaceState) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
     });
   });
 
-  /* ---------------------------------------------------------
-     8. Footer Current Year
-     --------------------------------------------------------- */
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

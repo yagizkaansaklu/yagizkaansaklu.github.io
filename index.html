@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yağız Kaan Şaklu — Yazılım Geliştirici &amp; Kişisel Portfolyo</title>
+  <title>Yağız Kaan Şaklu — Yazılım Geliştirici</title>
   <meta name="google-site-verification" content="-Re2TFm4mL8aFlmnlQ1UECLe0b9XQ9Swacr_Y-CMVXY" />
   <meta
     name="description"
-    content="Yağız Kaan Saklu'nun kişisel web sitesi. FinanceTracker, Lenos Launcher, YouTube Music Desktop ve diğer açık kaynak masaüstü & web projeleri."
+    content="Yağız Kaan Şaklu'nun kişisel web sitesi. FinanceTracker, Lenos Launcher, YouTube Music Desktop ve diğer açık kaynak masaüstü & web projeleri."
   />
-  <meta name="theme-color" content="#09080f" />
+  <meta name="theme-color" content="#07080d" />
 
   <!-- Inline SVG Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0a12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23a855f7' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='28' fill='%23a855f7'%3EK%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23090812'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='%23a855f7' stroke-opacity='0.55' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23c084fc'%3EYK%3C/text%3E%3C/svg%3E"
   />
 
-  <!-- Typography -->
+  <!-- Typography: Space Grotesk (Display) + DM Sans (Body) + JetBrains Mono (Technical) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Prevent theme flash before paint -->
+  <!-- Prevent theme flash before first paint -->
   <script>
     (function () {
       try {
@@ -40,150 +40,165 @@
     })();
   </script>
 </head>
-<body>
-  <!-- Top scroll progress indicator -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<body id="top">
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#main-content">Ana içeriğe atla</a>
 
-  <!-- Subtle background atmosphere -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
+  <!-- Top Scroll Progress -->
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 
-  <!-- Header / Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Ana sayfaya dön">
-        <span class="brand-mark">K</span>
-        <span class="brand-text">Yağız Kaan Şaklu<span class="brand-dot">.</span></span>
-      </a>
+  <!-- Ambient Architectural Background -->
+  <div class="ambient-dots" aria-hidden="true"></div>
+  <div class="ambient-mesh" aria-hidden="true"></div>
 
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="#projeler" class="nav-link">Projeler</a>
-        <a href="#hakkimda" class="nav-link">Hakkımda</a>
-        <a href="#yetenekler" class="nav-link">Teknolojiler</a>
-        <a href="#iletisim" class="nav-link">İletişim</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a
-          href="https://github.com/yagizkaansaklu"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="icon-btn"
-          aria-label="GitHub Profili"
-          title="GitHub"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-              fill="currentColor"
-              stroke="none"
-            />
-          </svg>
+  <!-- Floating Command Dock Header -->
+  <header class="dock-header">
+    <div class="container dock-wrap">
+      <div class="dock-bar">
+        <a href="#top" class="dock-brand" aria-label="Yağız Kaan Şaklu ana sayfa">
+          <span class="dock-monogram" aria-hidden="true">YK</span>
+          <span class="dock-name">yağız kaan<span class="dock-dot">.</span></span>
         </a>
 
-        <button
-          type="button"
-          class="icon-btn"
-          id="themeToggle"
-          aria-label="Temayı değiştir"
-          title="Açık / Koyu Tema"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        </button>
+        <nav class="dock-nav" aria-label="Ana menü">
+          <a href="#projeler" class="dock-link">Projeler</a>
+          <a href="#yaklasim" class="dock-link">Yaklaşım</a>
+          <a href="#teknolojiler" class="dock-link">Teknolojiler</a>
+          <a href="#iletisim" class="dock-link">İletişim</a>
+        </nav>
 
-        <button
-          type="button"
-          class="icon-btn mobile-menu-btn"
-          id="mobileMenuBtn"
-          aria-label="Menüyü aç"
-          aria-expanded="false"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-        </button>
+        <div class="dock-controls">
+          <button
+            type="button"
+            class="cmd-trigger"
+            id="cmdTrigger"
+            aria-label="Hızlı komut menüsünü aç (Ctrl+K)"
+            aria-haspopup="dialog"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <span class="cmd-trigger-label">Hızlı Geçiş</span>
+            <kbd class="cmd-kbd">Ctrl K</kbd>
+          </button>
+
+          <a
+            href="https://github.com/yagizkaansaklu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="control-btn"
+            aria-label="GitHub Profili"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="control-btn"
+            id="themeToggle"
+            aria-label="Açık veya koyu temaya geç"
+            title="Tema Değiştir"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="control-btn mobile-toggle"
+            id="mobileMenuBtn"
+            aria-label="Gezinme menüsünü aç"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg class="icon-burger" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="6" y1="18" x2="18" y2="6" />
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <a href="#projeler" class="mobile-nav-link">Projeler</a>
-      <a href="#hakkimda" class="mobile-nav-link">Hakkımda</a>
-      <a href="#yetenekler" class="mobile-nav-link">Teknolojiler</a>
-      <a href="#iletisim" class="mobile-nav-link">İletişim</a>
+      <!-- Mobile Drawer -->
+      <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobil menü" hidden>
+        <a href="#projeler" class="mobile-drawer-link">Projeler</a>
+        <a href="#yaklasim" class="mobile-drawer-link">Yaklaşım</a>
+        <a href="#teknolojiler" class="mobile-drawer-link">Teknolojiler</a>
+        <a href="#iletisim" class="mobile-drawer-link">İletişim</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span>Açık kaynak projeler geliştiriyor</span>
-          </div>
-
-          <h1 class="hero-title">
-            Merhaba, ben <span class="accent-text">Yağız Kaan Şaklu</span>.<br />
-            Sade ve hızlı yazılımlar üretiyorum.
-          </h1>
-
-          <p class="hero-subtitle">
-            Günlük kullanımı kolaylaştıran, sistem kaynaklarını yormayan masaüstü araçları ve modern
-            web arayüzleri geliştiriyorum. Gereksiz karmaşadan uzak, net ve işlevsel ürünler
-            tasarlamaya odaklanıyorum.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projeler" class="btn btn-primary">
-              <span>Projelerimi Gör</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </a>
-            <a href="#iletisim" class="btn btn-secondary">
-              <span>İletişime Geç</span>
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <div class="meta-item">
-              <span class="meta-label">Odak</span>
-              <span class="meta-value">Masaüstü &amp; Web Araçları</span>
+  <main id="main-content">
+    <!-- Asymmetric Bento Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-bento">
+          <!-- Primary Intro Tile (7 cols) -->
+          <div class="bento-surface hero-main-tile spotlight-card reveal">
+            <div class="eyebrow-pill">
+              <span class="live-beacon" aria-hidden="true"></span>
+              <span>Açık Kaynak Geliştirici · Masaüstü &amp; Web</span>
             </div>
-            <div class="meta-divider" aria-hidden="true"></div>
-            <div class="meta-item">
-              <span class="meta-label">Öne Çıkanlar</span>
-              <span class="meta-value">FinanceTracker · Lenos Launcher</span>
-            </div>
-            <div class="meta-divider" aria-hidden="true"></div>
-            <div class="meta-item">
-              <span class="meta-label">Yaklaşım</span>
-              <span class="meta-value">Açık Kaynak · Minimal</span>
+
+            <h1 class="hero-heading">
+              Merhaba, ben <span class="gradient-violet">Yağız Kaan</span>.<br />
+              Hafif, hızlı ve özenli yazılımlar üretiyorum.
+            </h1>
+
+            <p class="hero-lead">
+              Sistem kaynaklarına saygı duyan yerel masaüstü araçları ve modern web arayüzleri
+              geliştiriyorum. Gereksiz şişkinlikten arındırılmış, ilk bakışta anlaşılır ve doğrudan
+              işini iyi yapan ürünler tasarlamaya odaklanıyorum.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projeler" class="btn btn-primary">
+                <span>Projeleri İncele</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#iletisim" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>İletişime Geç</span>
+              </a>
             </div>
           </div>
-        </div>
 
-        <!-- Developer Snapshot Card -->
-        <aside class="hero-card reveal" aria-label="Geliştirici özeti">
-          <div class="terminal-bar">
-            <div class="terminal-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+          <!-- Developer Profile Terminal Tile (5 cols) -->
+          <aside class="bento-surface hero-terminal-tile spotlight-card reveal" aria-label="Geliştirici özeti">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="terminal-title">kaan@workspace ~ profile.json</span>
             </div>
-            <span class="terminal-title">kaan@workspace ~ profile.json</span>
-          </div>
-          <div class="code-body">
-            <pre><code><span class="c-punct">{</span>
-  <span class="c-key">"isim"</span><span class="c-punct">:</span> <span class="c-str">"Yağız Kaan Saklu"</span><span class="c-punct">,</span>
+
+            <div class="terminal-code">
+              <pre><code><span class="c-punct">{</span>
+  <span class="c-key">"isim"</span><span class="c-punct">:</span> <span class="c-str">"Yağız Kaan Şaklu"</span><span class="c-punct">,</span>
   <span class="c-key">"github"</span><span class="c-punct">:</span> <span class="c-str">"@yagizkaansaklu"</span><span class="c-punct">,</span>
   <span class="c-key">"odak"</span><span class="c-punct">: [</span>
     <span class="c-str">"Masaüstü Uygulamaları"</span><span class="c-punct">,</span>
@@ -191,871 +206,1037 @@
     <span class="c-str">"Hafif Sistem Araçları"</span>
   <span class="c-punct">],</span>
   <span class="c-key">"aktif_projeler"</span><span class="c-punct">: [</span>
-    <span class="c-accent">"FinanceTracker"</span><span class="c-punct">,</span>
-    <span class="c-accent">"Lenos Launcher"</span><span class="c-punct">,</span>
-    <span class="c-accent">"YouTube Music Desktop"</span>
+    <a href="#proje-financetracker" class="c-accent">"FinanceTracker"</a><span class="c-punct">,</span>
+    <a href="#proje-lenos" class="c-accent">"Lenos Launcher"</a><span class="c-punct">,</span>
+    <a href="#proje-ytmusic" class="c-accent">"YouTube Music Desktop"</a>
   <span class="c-punct">],</span>
   <span class="c-key">"ilkeler"</span><span class="c-punct">: {</span>
     <span class="c-key">"gereksiz_yuk"</span><span class="c-punct">:</span> <span class="c-bool">false</span><span class="c-punct">,</span>
     <span class="c-key">"acik_kaynak"</span><span class="c-punct">:</span> <span class="c-bool">true</span>
   <span class="c-punct">}</span>
 <span class="c-punct">}</span></code></pre>
+            </div>
+
+            <div class="terminal-foot">
+              <span class="terminal-badge">
+                <span class="terminal-pulse" aria-hidden="true"></span>
+                <span>MIT Lisanslı Çalışmalar</span>
+              </span>
+              <a
+                href="https://github.com/yagizkaansaklu"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="terminal-link"
+              >
+                github.com/yagizkaansaklu ↗
+              </a>
+            </div>
+          </aside>
+
+          <!-- Sub-Tile 1: Performance Metric -->
+          <div class="bento-surface hero-stat-tile spotlight-card reveal">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-num">0 Electron</span>
+              <span class="stat-desc">Düşük bellek tüketimli yerel Windows mimarisi</span>
+            </div>
           </div>
-          <div class="card-footer-strip">
-            <span class="strip-badge">
-              <span class="pulse-green"></span>
-              MIT Lisanslı Çalışmalar
-            </span>
-            <a
-              href="https://github.com/yagizkaansaklu"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="strip-link"
-            >
-              github.com/yagizkaansaklu ↗
-            </a>
+
+          <!-- Sub-Tile 2: Focus Areas -->
+          <div class="bento-surface hero-stat-tile spotlight-card reveal">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-num">Masaüstü &amp; Web</span>
+              <span class="stat-desc">Günlük iş akışını hızlandıran sade arayüzler</span>
+            </div>
           </div>
-        </aside>
+
+          <!-- Sub-Tile 3: Open Source -->
+          <div class="bento-surface hero-stat-tile spotlight-card reveal">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-num">%100 Açık Kaynak</span>
+              <span class="stat-desc">Telemetrisiz, şeffaf ve MIT lisanslı depolar</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section" id="projeler">
+    <!-- Projects Showcase Section -->
+    <section class="section" id="projeler" aria-labelledby="projeler-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow">Seçili Çalışmalar</span>
-          <h2 class="section-title">Projelerim</h2>
-          <p class="section-desc">
-            Geliştirdiğim ve aktif olarak bakımını yaptığım projeler. Her biri temiz arayüz, düşük
-            kaynak tüketimi ve doğrudan fayda odağıyla tasarlandı.
-          </p>
+        <div class="section-toolbar reveal">
+          <div class="section-title-group">
+            <span class="mono-kicker">SEÇİLİ ÇALIŞMALAR</span>
+            <h2 class="section-heading" id="projeler-heading">Ürettiğim Projeler</h2>
+          </div>
+
+          <!-- Accessible Filter Bar -->
+          <div class="filter-pills" role="tablist" aria-label="Proje kategorisi filtresi">
+            <button
+              type="button"
+              class="filter-pill active"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+            >
+              Tümü <span class="pill-count">3</span>
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              data-filter="finans"
+              role="tab"
+              aria-selected="false"
+            >
+              Finans &amp; Veri
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              data-filter="oyun"
+              role="tab"
+              aria-selected="false"
+            >
+              Oyun &amp; Araç
+            </button>
+            <button
+              type="button"
+              class="filter-pill"
+              data-filter="medya"
+              role="tab"
+              aria-selected="false"
+            >
+              Medya &amp; Ses
+            </button>
+          </div>
         </div>
 
-        <div class="projects-stack">
-        <!-- Featured Project 1: FinanceTracker -->
-        <article class="project-featured project-gold spotlight-card reveal">
-          <!-- Interactive Mini Preview of FinanceTracker -->
-          <div class="project-visual">
-            <div class="preview-toolbar">
-              <span class="preview-label">Etkileşimli Önizleme</span>
-              <span class="preview-hint" id="ftPreviewHint">Saf Obsidyen · Sabitli</span>
+        <div class="showcase-stack" id="showcaseStack">
+          <!-- =================================================
+               01. FinanceTracker (Warm Gold Theme)
+               ================================================= -->
+          <article
+            class="showcase-card theme-gold spotlight-card reveal"
+            id="proje-financetracker"
+            data-category="finans"
+          >
+            <div class="showcase-stage">
+              <div class="stage-chrome">
+                <div class="stage-tag">
+                  <span class="stage-dot" aria-hidden="true"></span>
+                  <span>Etkileşimli Önizleme</span>
+                </div>
+                <span class="stage-status" id="ftPreviewHint">Saf Obsidyen · Sabitli</span>
+              </div>
+
+              <div class="ft-mini" id="ftMiniWidget">
+                <div class="ft-mini-header">
+                  <div class="ft-mini-brand">
+                    <img
+                      src="assets/financetracker-logo.png"
+                      alt="FinanceTracker logosu"
+                      width="20"
+                      height="20"
+                    />
+                    <span>FinanceTracker</span>
+                    <span class="ft-mini-live" title="Canlı piyasa verisi"></span>
+                  </div>
+                  <div class="ft-mini-controls">
+                    <button
+                      type="button"
+                      class="ft-mini-btn"
+                      id="ftMiniRefreshBtn"
+                      title="Verileri yenile simülasyonu"
+                      aria-label="FinanceTracker kurlarını yenile"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                        <polyline points="21 3 21 9 15 9" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="ft-mini-btn"
+                      id="ftMiniThemeBtn"
+                      title="Önizleme temasını değiştir"
+                      aria-label="FinanceTracker önizleme temasını değiştir"
+                      aria-pressed="false"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="ft-mini-btn active"
+                      id="ftMiniPinBtn"
+                      title="Masaüstüne sabitle"
+                      aria-label="Masaüstüne sabitleme durumunu değiştir"
+                      aria-pressed="true"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 17v5" />
+                        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ft-mini-cols">
+                  <span>VARLIK</span>
+                  <span>ALIŞ</span>
+                  <span>SATIŞ</span>
+                  <span>DEĞİŞİM</span>
+                </div>
+
+                <div class="ft-mini-rows" id="ftMiniRows">
+                  <div class="ft-mini-row">
+                    <div class="ft-asset">
+                      <span class="ft-code">USD</span>
+                      <span class="ft-name">ABD Doları</span>
+                    </div>
+                    <span class="ft-num">51,12</span>
+                    <span class="ft-num">51,28</span>
+                    <span class="ft-chg up">+0,29%</span>
+                  </div>
+                  <div class="ft-mini-row">
+                    <div class="ft-asset">
+                      <span class="ft-code">EUR</span>
+                      <span class="ft-name">Euro</span>
+                    </div>
+                    <span class="ft-num">55,02</span>
+                    <span class="ft-num">55,29</span>
+                    <span class="ft-chg down">-0,95%</span>
+                  </div>
+                  <div class="ft-mini-row">
+                    <div class="ft-asset">
+                      <span class="ft-code gold">GA</span>
+                      <span class="ft-name">Gram Altın</span>
+                    </div>
+                    <span class="ft-num">6.150</span>
+                    <span class="ft-num">6.243</span>
+                    <span class="ft-chg up">+0,97%</span>
+                  </div>
+                  <div class="ft-mini-row">
+                    <div class="ft-asset">
+                      <span class="ft-code gold">ÇA</span>
+                      <span class="ft-name">Çeyrek Altın</span>
+                    </div>
+                    <span class="ft-num">10.035</span>
+                    <span class="ft-num">10.335</span>
+                    <span class="ft-chg up">+0,84%</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="ft-mini" id="ftMiniWidget">
-              <div class="ft-mini-header">
-                <div class="ft-mini-brand">
+            <div class="showcase-content">
+              <div class="showcase-meta-bar">
+                <div class="showcase-brand-chip">
                   <img
                     src="assets/financetracker-logo.png"
-                    alt="FinanceTracker logosu"
-                    width="20"
-                    height="20"
+                    alt=""
+                    width="28"
+                    height="28"
+                    aria-hidden="true"
                   />
-                  <span>FinanceTracker</span>
-                  <span class="ft-mini-live" title="Canlı piyasa verisi"></span>
+                  <span class="accent-badge">Öne Çıkan Proje</span>
                 </div>
-                <div class="ft-mini-controls">
+                <div class="showcase-index-wrap">
+                  <span class="platform-label">Windows 10/11</span>
+                  <span class="chapter-num" aria-hidden="true">01</span>
+                </div>
+              </div>
+
+              <h3 class="showcase-title">FinanceTracker</h3>
+
+              <p class="showcase-desc">
+                Windows masaüstünüz için tasarlanmış sade, hızlı ve düşük kaynak tüketimli canlı
+                döviz, altın ve gümüş takip aracı. Tarayıcı sekmelerinde kaybolmadan piyasa
+                fiyatlarını anlık takip edin; 8 hazır tema paleti, Acrylic Blur, masaüstüne
+                sabitleme (Win+D koruması) ve SHA-256 doğrulamalı otomatik güncelleme desteği sunar.
+              </p>
+
+              <div class="spec-grid">
+                <div class="spec-box">
+                  <strong>~17 MB</strong>
+                  <span>RAM Kullanımı</span>
+                </div>
+                <div class="spec-box">
+                  <strong>0</strong>
+                  <span>Harici Paket</span>
+                </div>
+                <div class="spec-box">
+                  <strong>MIT</strong>
+                  <span>Açık Kaynak</span>
+                </div>
+              </div>
+
+              <div class="chip-row" aria-label="Kullanılan teknolojiler">
+                <span class="tech-chip">Python</span>
+                <span class="tech-chip">Windows Desktop</span>
+                <span class="tech-chip">Acrylic UI</span>
+                <span class="tech-chip">SHA-256 Updater</span>
+              </div>
+
+              <div class="showcase-actions">
+                <a
+                  href="https://yagizkaansaklu.github.io/FinanceTracker/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                  <span>Website</span>
+                </a>
+
+                <a
+                  href="https://github.com/yagizkaansaklu/FinanceTracker"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                  <span>GitHub Repo</span>
+                </a>
+
+                <a
+                  href="https://github.com/yagizkaansaklu/FinanceTracker/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>İndir</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================
+               02. Lenos Launcher (Yellow Theme · Alternating Layout)
+               ================================================= -->
+          <article
+            class="showcase-card showcase-reverse theme-lenos spotlight-card reveal"
+            id="proje-lenos"
+            data-category="oyun"
+          >
+            <div class="showcase-stage">
+              <div class="stage-chrome">
+                <div class="stage-tag">
+                  <span class="stage-dot" aria-hidden="true"></span>
+                  <span>Etkileşimli Önizleme</span>
+                </div>
+                <span class="stage-status" id="lenosPreviewHint">Fabric · Java 21 Hazır</span>
+              </div>
+
+              <div class="lenos-mini" id="lenosMiniWidget">
+                <div class="lenos-mini-header">
+                  <div class="lenos-mini-brand">
+                    <img
+                      src="assets/lenos-icon.png"
+                      alt="Lenos Launcher ikonu"
+                      width="24"
+                      height="24"
+                    />
+                    <span>Lenos Launcher</span>
+                  </div>
+                  <div class="lenos-mini-user">
+                    <span class="lenos-online-dot" aria-hidden="true"></span>
+                    <span>Offline · Skin Aktif</span>
+                  </div>
+                </div>
+
+                <div class="lenos-loaders" role="tablist" aria-label="Mod loader seçimi">
                   <button
                     type="button"
-                    class="ft-mini-btn"
-                    id="ftMiniThemeBtn"
-                    title="Önizleme temasını değiştir"
-                    aria-label="FinanceTracker önizleme temasını değiştir"
+                    class="lenos-loader-btn active"
+                    data-loader="Fabric"
+                    data-detail="Minecraft 1.21.4 · Fabric 0.16.10"
+                    role="tab"
+                    aria-selected="true"
                   >
-                    <svg viewBox="0 0 24 24">
-                      <circle cx="12" cy="12" r="4" />
-                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-                    </svg>
+                    Fabric
                   </button>
                   <button
                     type="button"
-                    class="ft-mini-btn active"
-                    id="ftMiniPinBtn"
-                    title="Masaüstüne sabitle"
-                    aria-label="Masaüstüne sabitleme durumunu değiştir"
+                    class="lenos-loader-btn"
+                    data-loader="Forge"
+                    data-detail="Minecraft 1.21.4 · Forge 54.1.0"
+                    role="tab"
+                    aria-selected="false"
                   >
-                    <svg viewBox="0 0 24 24">
-                      <path d="M12 17v5" />
-                      <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+                    Forge
+                  </button>
+                  <button
+                    type="button"
+                    class="lenos-loader-btn"
+                    data-loader="NeoForge"
+                    data-detail="Minecraft 1.21.4 · NeoForge 21.4"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    NeoForge
+                  </button>
+                  <button
+                    type="button"
+                    class="lenos-loader-btn"
+                    data-loader="OptiFine"
+                    data-detail="Minecraft 1.21.4 · OptiFine HD"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    OptiFine
+                  </button>
+                  <button
+                    type="button"
+                    class="lenos-loader-btn"
+                    data-loader="Vanilla"
+                    data-detail="Minecraft 1.21.4 · Vanilla Release"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Vanilla
+                  </button>
+                </div>
+
+                <div class="lenos-profile-box">
+                  <div class="lenos-profile-info">
+                    <span class="lenos-profile-title">Survival 1.21.4</span>
+                    <span class="lenos-profile-sub" id="lenosProfileDetail">
+                      Minecraft 1.21.4 · Fabric 0.16.10
+                    </span>
+                  </div>
+                  <span class="lenos-modrinth-pill">Modrinth</span>
+                </div>
+
+                <div class="lenos-launch-row">
+                  <div class="lenos-status-wrap">
+                    <span class="lenos-status-text" id="lenosLaunchStatus">
+                      Otomatik Java 21 algılandı · Başlatmaya hazır
+                    </span>
+                    <div class="lenos-progress-track" aria-hidden="true">
+                      <div class="lenos-progress-fill" id="lenosProgressFill"></div>
+                    </div>
+                  </div>
+                  <button type="button" class="lenos-play-btn" id="lenosPlayBtn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none" />
                     </svg>
+                    <span>OYNA</span>
                   </button>
                 </div>
               </div>
-
-              <div class="ft-mini-cols">
-                <span>VARLIK</span>
-                <span>ALIŞ</span>
-                <span>SATIŞ</span>
-                <span>DEĞİŞİM</span>
-              </div>
-
-              <div class="ft-mini-rows">
-                <div class="ft-mini-row">
-                  <div class="ft-asset">
-                    <span class="ft-code">USD</span>
-                    <span class="ft-name">ABD Doları</span>
-                  </div>
-                  <span class="ft-num">51,12</span>
-                  <span class="ft-num">51,28</span>
-                  <span class="ft-chg up">+0,29%</span>
-                </div>
-                <div class="ft-mini-row">
-                  <div class="ft-asset">
-                    <span class="ft-code">EUR</span>
-                    <span class="ft-name">Euro</span>
-                  </div>
-                  <span class="ft-num">55,02</span>
-                  <span class="ft-num">55,29</span>
-                  <span class="ft-chg down">-0,95%</span>
-                </div>
-                <div class="ft-mini-row">
-                  <div class="ft-asset">
-                    <span class="ft-code gold">GA</span>
-                    <span class="ft-name">Gram Altın</span>
-                  </div>
-                  <span class="ft-num">6.150</span>
-                  <span class="ft-num">6.243</span>
-                  <span class="ft-chg up">+0,97%</span>
-                </div>
-                <div class="ft-mini-row">
-                  <div class="ft-asset">
-                    <span class="ft-code gold">ÇA</span>
-                    <span class="ft-name">Çeyrek Altın</span>
-                  </div>
-                  <span class="ft-num">10.035</span>
-                  <span class="ft-num">10.335</span>
-                  <span class="ft-chg up">+0,84%</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project Details & Action Buttons -->
-          <div class="project-info">
-            <div class="project-top-row">
-              <div class="project-brand-badge">
-                <img
-                  src="assets/financetracker-logo.png"
-                  alt=""
-                  width="28"
-                  height="28"
-                  aria-hidden="true"
-                />
-                <span class="badge-featured">Öne Çıkan Proje</span>
-              </div>
-              <span class="project-version">Windows 10/11</span>
             </div>
 
-            <h3 class="project-title">FinanceTracker</h3>
-
-            <p class="project-description">
-              Windows masaüstünüz için tasarlanmış sade, hızlı ve düşük kaynak tüketimli canlı
-              döviz, altın ve gümüş takip aracı. Tarayıcı sekmelerinde kaybolmadan piyasa
-              fiyatlarını anlık takip edin; 8 hazır tema paleti, Acrylic Blur, masaüstüne sabitleme
-              (Win+D koruması) ve SHA-256 doğrulamalı otomatik güncelleme desteği sunar.
-            </p>
-
-            <div class="project-metrics">
-              <div class="metric-chip">
-                <strong>~17 MB</strong>
-                <span>RAM Kullanımı</span>
-              </div>
-              <div class="metric-chip">
-                <strong>0</strong>
-                <span>Harici Paket</span>
-              </div>
-              <div class="metric-chip">
-                <strong>MIT</strong>
-                <span>Açık Kaynak</span>
-              </div>
-            </div>
-
-            <div class="tag-list" aria-label="Kullanılan teknolojiler">
-              <span class="tag">Python</span>
-              <span class="tag">Windows Desktop</span>
-              <span class="tag">Acrylic UI</span>
-              <span class="tag">SHA-256 Updater</span>
-            </div>
-
-            <!-- Required 3 Action Buttons: Website, GitHub Repo, Download -->
-            <div class="project-actions">
-              <a
-                href="https://yagizkaansaklu.github.io/FinanceTracker/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-                <span>Website</span>
-              </a>
-
-              <a
-                href="https://github.com/yagizkaansaklu/FinanceTracker"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-                <span>GitHub Repo</span>
-              </a>
-
-              <a
-                href="https://github.com/yagizkaansaklu/FinanceTracker/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>İndir</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Featured Project 2: Lenos Launcher -->
-        <article class="project-featured project-lenos spotlight-card reveal">
-          <!-- Interactive Mini Preview of Lenos Launcher -->
-          <div class="project-visual">
-            <div class="preview-toolbar">
-              <span class="preview-label">Etkileşimli Önizleme</span>
-              <span class="preview-hint" id="lenosPreviewHint">Fabric · Java 21 Hazır</span>
-            </div>
-
-            <div class="lenos-mini" id="lenosMiniWidget">
-              <div class="lenos-mini-header">
-                <div class="lenos-mini-brand">
+            <div class="showcase-content">
+              <div class="showcase-meta-bar">
+                <div class="showcase-brand-chip">
                   <img
                     src="assets/lenos-icon.png"
-                    alt="Lenos Launcher ikonu"
-                    width="24"
-                    height="24"
+                    alt=""
+                    width="30"
+                    height="30"
+                    aria-hidden="true"
                   />
-                  <span>Lenos Launcher</span>
+                  <span class="accent-badge">Minecraft Launcher</span>
                 </div>
-                <div class="lenos-mini-user">
-                  <span class="lenos-online-dot" aria-hidden="true"></span>
-                  <span>Offline · Skin Aktif</span>
+                <div class="showcase-index-wrap">
+                  <span class="platform-label">Windows 10/11</span>
+                  <span class="chapter-num" aria-hidden="true">02</span>
                 </div>
               </div>
 
-              <div class="lenos-loaders" role="tablist" aria-label="Mod loader seçimi">
-                <button
-                  type="button"
-                  class="lenos-loader-btn active"
-                  data-loader="Fabric"
-                  data-detail="Minecraft 1.21.4 · Fabric 0.16.10"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  Fabric
-                </button>
-                <button
-                  type="button"
-                  class="lenos-loader-btn"
-                  data-loader="Forge"
-                  data-detail="Minecraft 1.21.4 · Forge 54.1.0"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Forge
-                </button>
-                <button
-                  type="button"
-                  class="lenos-loader-btn"
-                  data-loader="NeoForge"
-                  data-detail="Minecraft 1.21.4 · NeoForge 21.4"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  NeoForge
-                </button>
-                <button
-                  type="button"
-                  class="lenos-loader-btn"
-                  data-loader="OptiFine"
-                  data-detail="Minecraft 1.21.4 · OptiFine HD"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  OptiFine
-                </button>
-                <button
-                  type="button"
-                  class="lenos-loader-btn"
-                  data-loader="Vanilla"
-                  data-detail="Minecraft 1.21.4 · Vanilla Release"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Vanilla
-                </button>
+              <h3 class="showcase-title">Lenos Launcher</h3>
+
+              <p class="showcase-desc">
+                Tek dosya halinde hızlı açılan, sade ve modern Minecraft başlatıcısı. Vanilla,
+                Fabric, Forge, NeoForge ve OptiFine çoklu loader desteği, entegre Modrinth
+                mod/modpack mağazası, otomatik Java kurulumu ve dinamik skin destekli offline
+                multiplayer deneyimi sunar.
+              </p>
+
+              <div class="spec-grid">
+                <div class="spec-box">
+                  <strong>Tek Dosya</strong>
+                  <span>Hızlı &amp; Hafif</span>
+                </div>
+                <div class="spec-box">
+                  <strong>5 Loader</strong>
+                  <span>Fabric · Forge · Neo</span>
+                </div>
+                <div class="spec-box">
+                  <strong>Modrinth</strong>
+                  <span>Entegre Mağaza</span>
+                </div>
               </div>
 
-              <div class="lenos-profile-box">
-                <div class="lenos-profile-info">
-                  <span class="lenos-profile-title">Survival 1.21.4</span>
-                  <span class="lenos-profile-sub" id="lenosProfileDetail">
-                    Minecraft 1.21.4 · Fabric 0.16.10
-                  </span>
-                </div>
-                <span class="lenos-modrinth-pill">Modrinth</span>
+              <div class="chip-row" aria-label="Kullanılan teknolojiler">
+                <span class="tech-chip">Windows Desktop</span>
+                <span class="tech-chip">Multi-Loader</span>
+                <span class="tech-chip">Modrinth API</span>
+                <span class="tech-chip">Auto-Java</span>
+                <span class="tech-chip">Offline &amp; Skin</span>
               </div>
 
-              <div class="lenos-launch-row">
-                <div class="lenos-status-wrap">
-                  <span class="lenos-status-text" id="lenosLaunchStatus">
-                    Otomatik Java 21 algılandı · Başlatmaya hazır
-                  </span>
-                  <div class="lenos-progress-track" aria-hidden="true">
-                    <div class="lenos-progress-fill" id="lenosProgressFill"></div>
-                  </div>
-                </div>
-                <button type="button" class="lenos-play-btn" id="lenosPlayBtn">
+              <div class="showcase-actions">
+                <a
+                  href="https://yagizkaansaklu.github.io/lenos-launcher/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none" />
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                   </svg>
-                  <span>OYNA</span>
-                </button>
-              </div>
-            </div>
-          </div>
+                  <span>Website</span>
+                </a>
 
-          <!-- Project Details & Action Buttons -->
-          <div class="project-info">
-            <div class="project-top-row">
-              <div class="project-brand-badge">
-                <img
-                  src="assets/lenos-icon.png"
-                  alt=""
-                  width="30"
-                  height="30"
-                  aria-hidden="true"
-                />
-                <span class="badge-featured">Minecraft Launcher</span>
-              </div>
-              <span class="project-version">Windows 10/11</span>
-            </div>
-
-            <h3 class="project-title">Lenos Launcher</h3>
-
-            <p class="project-description">
-              Tek dosya halinde hızlı açılan, sade ve modern Minecraft başlatıcısı. Vanilla,
-              Fabric, Forge, NeoForge ve OptiFine çoklu loader desteği, entegre Modrinth
-              mod/modpack mağazası, otomatik Java kurulumu ve dinamik skin destekli offline
-              multiplayer deneyimi sunar.
-            </p>
-
-            <div class="project-metrics">
-              <div class="metric-chip">
-                <strong>Tek Dosya</strong>
-                <span>Hızlı &amp; Hafif</span>
-              </div>
-              <div class="metric-chip">
-                <strong>5 Loader</strong>
-                <span>Fabric · Forge · Neo</span>
-              </div>
-              <div class="metric-chip">
-                <strong>Modrinth</strong>
-                <span>Entegre Mağaza</span>
-              </div>
-            </div>
-
-            <div class="tag-list" aria-label="Kullanılan teknolojiler">
-              <span class="tag">Windows Desktop</span>
-              <span class="tag">Multi-Loader</span>
-              <span class="tag">Modrinth API</span>
-              <span class="tag">Auto-Java</span>
-              <span class="tag">Offline &amp; Skin</span>
-            </div>
-
-            <div class="project-actions">
-              <a
-                href="https://yagizkaansaklu.github.io/lenos-launcher/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-                <span>Website</span>
-              </a>
-
-              <a
-                href="https://github.com/yagizkaansaklu/lenos-launcher"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-                <span>GitHub Repo</span>
-              </a>
-
-              <a
-                href="https://github.com/yagizkaansaklu/lenos-launcher/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>İndir</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Featured Project 3: YouTube Music Desktop (Red Theme) -->
-        <article class="project-featured project-red spotlight-card reveal">
-          <!-- Interactive Multi-Screen Preview of YouTube Music Desktop -->
-          <div class="project-visual">
-            <div class="preview-toolbar">
-              <span class="preview-label">Etkileşimli Önizleme</span>
-              <span class="preview-hint" id="ytmPreviewHint">Ana Pencere · Çerçevesiz UI</span>
-            </div>
-
-            <div class="ytm-mini" id="ytmMiniWidget">
-              <div class="ytm-screen-tabs" role="tablist" aria-label="Uygulama ekranları">
-                <button
-                  type="button"
-                  class="ytm-screen-tab active"
-                  data-screen="window"
-                  data-hint="Ana Pencere · Çerçevesiz UI"
-                  role="tab"
-                  aria-selected="true"
+                <a
+                  href="https://github.com/yagizkaansaklu/lenos-launcher"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
                 >
-                  Ana Pencere
-                </button>
-                <button
-                  type="button"
-                  class="ytm-screen-tab"
-                  data-screen="splash"
-                  data-hint="Açılış Ekranı · Animasyonlu"
-                  role="tab"
-                  aria-selected="false"
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                  <span>GitHub Repo</span>
+                </a>
+
+                <a
+                  href="https://github.com/yagizkaansaklu/lenos-launcher/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
                 >
-                  Açılış Ekranı
-                </button>
-                <button
-                  type="button"
-                  class="ytm-screen-tab"
-                  data-screen="rpc"
-                  data-hint="Discord RPC · Dinliyor"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Discord RPC
-                </button>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>İndir</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- =================================================
+               03. YouTube Music Desktop (Crimson Red Theme)
+               ================================================= -->
+          <article
+            class="showcase-card theme-red spotlight-card reveal"
+            id="proje-ytmusic"
+            data-category="medya"
+          >
+            <div class="showcase-stage">
+              <div class="stage-chrome">
+                <div class="stage-tag">
+                  <span class="stage-dot" aria-hidden="true"></span>
+                  <span>Çoklu Ekran Önizleme</span>
+                </div>
+                <span class="stage-status" id="ytmPreviewHint">Ana Pencere · Çerçevesiz UI</span>
               </div>
 
-              <!-- Screen 1: Main Frameless Window -->
-              <div class="ytm-screen active" data-screen-panel="window">
-                <div class="ytm-win-frame">
-                  <div class="ytm-titlebar">
-                    <div class="ytm-brand-inline">
-                      <svg class="ytm-svg-logo" viewBox="0 0 96 96" aria-hidden="true">
-                        <defs>
-                          <linearGradient id="ytmRedWin" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#FF1744" />
-                            <stop offset="100%" stop-color="#D50028" />
-                          </linearGradient>
-                        </defs>
-                        <circle cx="48" cy="48" r="45" fill="url(#ytmRedWin)" />
-                        <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
-                        <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
-                      </svg>
-                      <span>Music</span>
-                    </div>
+              <div class="ytm-mini" id="ytmMiniWidget">
+                <div class="ytm-screen-tabs" role="tablist" aria-label="Uygulama ekranları">
+                  <button
+                    type="button"
+                    class="ytm-screen-tab active"
+                    data-screen="window"
+                    data-hint="Ana Pencere · Çerçevesiz UI"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Ana Pencere
+                  </button>
+                  <button
+                    type="button"
+                    class="ytm-screen-tab"
+                    data-screen="splash"
+                    data-hint="Açılış Ekranı · Animasyonlu"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Açılış Ekranı
+                  </button>
+                  <button
+                    type="button"
+                    class="ytm-screen-tab"
+                    data-screen="rpc"
+                    data-hint="Discord RPC · Dinliyor"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Discord RPC
+                  </button>
+                </div>
 
-                    <div class="ytm-search-pill">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="M20 20l-3.5-3.5" />
-                      </svg>
-                      <span>Şarkı, albüm, sanatçı ara</span>
-                    </div>
-
-                    <div class="ytm-win-controls" aria-hidden="true">
-                      <span class="ytm-win-btn">−</span>
-                      <span class="ytm-win-btn close">×</span>
-                    </div>
-                  </div>
-
-                  <div class="ytm-win-body">
-                    <div class="ytm-track-list" id="ytmTrackList">
-                      <button
-                        type="button"
-                        class="ytm-track-item active"
-                        data-title="Starboy"
-                        data-artist="The Weeknd · Daft Punk"
-                        data-dur="3:50"
-                      >
-                        <span class="ytm-cover c1" aria-hidden="true">♪</span>
-                        <span class="ytm-track-meta">
-                          <span class="ytm-track-name">Starboy</span>
-                          <span class="ytm-track-artist">The Weeknd · Daft Punk</span>
-                        </span>
-                        <span class="ytm-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                      </button>
-
-                      <button
-                        type="button"
-                        class="ytm-track-item"
-                        data-title="Midnight City"
-                        data-artist="M83 · Hurry Up, We're Dreaming"
-                        data-dur="4:03"
-                      >
-                        <span class="ytm-cover c2" aria-hidden="true">♫</span>
-                        <span class="ytm-track-meta">
-                          <span class="ytm-track-name">Midnight City</span>
-                          <span class="ytm-track-artist">M83 · Hurry Up, We're Dreaming</span>
-                        </span>
-                        <span class="ytm-track-time">4:03</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        class="ytm-track-item"
-                        data-title="After Hours"
-                        data-artist="The Weeknd"
-                        data-dur="6:01"
-                      >
-                        <span class="ytm-cover c3" aria-hidden="true">▶</span>
-                        <span class="ytm-track-meta">
-                          <span class="ytm-track-name">After Hours</span>
-                          <span class="ytm-track-artist">The Weeknd</span>
-                        </span>
-                        <span class="ytm-track-time">6:01</span>
-                      </button>
-                    </div>
-
-                    <div class="ytm-player-bar">
-                      <button
-                        type="button"
-                        class="ytm-play-toggle"
-                        id="ytmPlayToggle"
-                        aria-label="Oynat veya duraklat"
-                      >
-                        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
-                          <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
-                          <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+                <!-- Screen 1: Main Frameless Window -->
+                <div class="ytm-screen active" data-screen-panel="window">
+                  <div class="ytm-win-frame">
+                    <div class="ytm-titlebar">
+                      <div class="ytm-brand-inline">
+                        <svg class="ytm-svg-logo" viewBox="0 0 96 96" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="ytmRedWin" x1="0%" y1="0%" x2="0%" y2="100%">
+                              <stop offset="0%" stop-color="#FF1744" />
+                              <stop offset="100%" stop-color="#D50028" />
+                            </linearGradient>
+                          </defs>
+                          <circle cx="48" cy="48" r="45" fill="url(#ytmRedWin)" />
+                          <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
+                          <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
                         </svg>
-                        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
-                          <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />
-                        </svg>
-                      </button>
-                      <div class="ytm-now-playing">
-                        <span class="ytm-now-title" id="ytmNowTitle">Starboy</span>
-                        <span class="ytm-now-sub" id="ytmNowSub">The Weeknd · Daft Punk</span>
+                        <span>Music</span>
                       </div>
-                      <span class="ytm-now-time" id="ytmNowTime">1:42 / 3:50</span>
+
+                      <div class="ytm-search-pill">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="11" cy="11" r="7" />
+                          <path d="M20 20l-3.5-3.5" />
+                        </svg>
+                        <span>Şarkı, albüm, sanatçı ara</span>
+                      </div>
+
+                      <div class="ytm-win-controls" aria-hidden="true">
+                        <span class="ytm-win-btn">−</span>
+                        <span class="ytm-win-btn close">×</span>
+                      </div>
+                    </div>
+
+                    <div class="ytm-win-body">
+                      <div class="ytm-track-list" id="ytmTrackList">
+                        <button
+                          type="button"
+                          class="ytm-track-item active"
+                          data-title="Starboy"
+                          data-artist="The Weeknd · Daft Punk"
+                          data-dur="3:50"
+                        >
+                          <span class="ytm-cover c1" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+                          </span>
+                          <span class="ytm-track-meta">
+                            <span class="ytm-track-name">Starboy</span>
+                            <span class="ytm-track-artist">The Weeknd · Daft Punk</span>
+                          </span>
+                          <span class="ytm-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="ytm-track-item"
+                          data-title="Midnight City"
+                          data-artist="M83 · Hurry Up, We're Dreaming"
+                          data-dur="4:03"
+                        >
+                          <span class="ytm-cover c2" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+                          </span>
+                          <span class="ytm-track-meta">
+                            <span class="ytm-track-name">Midnight City</span>
+                            <span class="ytm-track-artist">M83 · Hurry Up, We're Dreaming</span>
+                          </span>
+                          <span class="ytm-track-time">4:03</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="ytm-track-item"
+                          data-title="After Hours"
+                          data-artist="The Weeknd"
+                          data-dur="6:01"
+                        >
+                          <span class="ytm-cover c3" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5" /></svg>
+                          </span>
+                          <span class="ytm-track-meta">
+                            <span class="ytm-track-name">After Hours</span>
+                            <span class="ytm-track-artist">The Weeknd</span>
+                          </span>
+                          <span class="ytm-track-time">6:01</span>
+                        </button>
+                      </div>
+
+                      <div class="ytm-player-bar">
+                        <button
+                          type="button"
+                          class="ytm-play-toggle"
+                          id="ytmPlayToggle"
+                          aria-label="Oynat veya duraklat"
+                        >
+                          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+                            <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+                          </svg>
+                          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />
+                          </svg>
+                        </button>
+                        <div class="ytm-now-playing">
+                          <span class="ytm-now-title" id="ytmNowTitle">Starboy</span>
+                          <span class="ytm-now-sub" id="ytmNowSub">The Weeknd · Daft Punk</span>
+                        </div>
+                        <span class="ytm-now-time" id="ytmNowTime">1:42 / 3:50</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Screen 2: Animated Splash Screen -->
-              <div class="ytm-screen" data-screen-panel="splash">
-                <div class="ytm-splash-stage">
-                  <div class="ytm-splash-glow" aria-hidden="true"></div>
-                  <div class="ytm-splash-lockup">
-                    <svg class="ytm-splash-logo" viewBox="0 0 96 96" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="ytmRedSplash" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stop-color="#FF1744" />
-                          <stop offset="100%" stop-color="#D50028" />
-                        </linearGradient>
-                      </defs>
-                      <circle cx="48" cy="48" r="45" fill="url(#ytmRedSplash)" />
-                      <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
-                      <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
-                    </svg>
-                    <span class="ytm-splash-word">Music</span>
-                  </div>
-                  <span class="ytm-splash-caption">WebView2 arka planda hazırlanırken kesintisiz açılış</span>
-                </div>
-              </div>
-
-              <!-- Screen 3: Discord Rich Presence -->
-              <div class="ytm-screen" data-screen-panel="rpc">
-                <div class="ytm-rpc-card">
-                  <div class="ytm-rpc-top">
-                    <span class="ytm-rpc-status">DİNLİYOR · YOUTUBE MUSIC</span>
-                    <span class="ytm-rpc-pipe">Named Pipe IPC</span>
-                  </div>
-
-                  <div class="ytm-rpc-body">
-                    <div class="ytm-rpc-art" aria-hidden="true">
-                      <svg viewBox="0 0 96 96">
+                <!-- Screen 2: Animated Splash Screen -->
+                <div class="ytm-screen" data-screen-panel="splash">
+                  <div class="ytm-splash-stage">
+                    <div class="ytm-splash-glow" aria-hidden="true"></div>
+                    <div class="ytm-splash-lockup">
+                      <svg class="ytm-splash-logo" viewBox="0 0 96 96" aria-hidden="true">
                         <defs>
-                          <linearGradient id="ytmRedRpc" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <linearGradient id="ytmRedSplash" x1="0%" y1="0%" x2="0%" y2="100%">
                             <stop offset="0%" stop-color="#FF1744" />
                             <stop offset="100%" stop-color="#D50028" />
                           </linearGradient>
                         </defs>
-                        <circle cx="48" cy="48" r="45" fill="url(#ytmRedRpc)" />
+                        <circle cx="48" cy="48" r="45" fill="url(#ytmRedSplash)" />
                         <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
                         <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
                       </svg>
+                      <span class="ytm-splash-word">Music</span>
                     </div>
-                    <div class="ytm-rpc-meta">
-                      <strong id="ytmRpcTitle">Starboy</strong>
-                      <span id="ytmRpcArtist">The Weeknd · Daft Punk</span>
-                      <div class="ytm-rpc-progress">
-                        <div class="ytm-rpc-bar"><span></span></div>
-                        <div class="ytm-rpc-times">
-                          <span>01:42</span>
-                          <span id="ytmRpcDur">03:50</span>
+                    <span class="ytm-splash-caption">WebView2 arka planda hazırlanırken kesintisiz açılış</span>
+                  </div>
+                </div>
+
+                <!-- Screen 3: Discord Rich Presence -->
+                <div class="ytm-screen" data-screen-panel="rpc">
+                  <div class="ytm-rpc-card">
+                    <div class="ytm-rpc-top">
+                      <span class="ytm-rpc-status">DİNLİYOR · YOUTUBE MUSIC</span>
+                      <span class="ytm-rpc-pipe">Named Pipe IPC</span>
+                    </div>
+
+                    <div class="ytm-rpc-body">
+                      <div class="ytm-rpc-art" aria-hidden="true">
+                        <svg viewBox="0 0 96 96">
+                          <defs>
+                            <linearGradient id="ytmRedRpc" x1="0%" y1="0%" x2="0%" y2="100%">
+                              <stop offset="0%" stop-color="#FF1744" />
+                              <stop offset="100%" stop-color="#D50028" />
+                            </linearGradient>
+                          </defs>
+                          <circle cx="48" cy="48" r="45" fill="url(#ytmRedRpc)" />
+                          <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
+                          <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
+                        </svg>
+                      </div>
+                      <div class="ytm-rpc-meta">
+                        <strong id="ytmRpcTitle">Starboy</strong>
+                        <span id="ytmRpcArtist">The Weeknd · Daft Punk</span>
+                        <div class="ytm-rpc-progress">
+                          <div class="ytm-rpc-bar"><span></span></div>
+                          <div class="ytm-rpc-times">
+                            <span>01:42</span>
+                            <span id="ytmRpcDur">03:50</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div class="ytm-rpc-btn-mock">YouTube Music'te Dinle</div>
+                    <div class="ytm-rpc-btn-mock">YouTube Music'te Dinle</div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Project Details & Action Buttons -->
-          <div class="project-info">
-            <div class="project-top-row">
-              <div class="project-brand-badge">
-                <svg class="ytm-badge-svg" viewBox="0 0 96 96" width="30" height="30" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="ytmRedBadge" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#FF1744" />
-                      <stop offset="100%" stop-color="#D50028" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="48" cy="48" r="45" fill="url(#ytmRedBadge)" />
-                  <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
-                  <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
-                </svg>
-                <span class="badge-featured">Masaüstü Uygulaması</span>
+            <div class="showcase-content">
+              <div class="showcase-meta-bar">
+                <div class="showcase-brand-chip">
+                  <svg class="ytm-badge-svg" viewBox="0 0 96 96" width="30" height="30" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="ytmRedBadge" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FF1744" />
+                        <stop offset="100%" stop-color="#D50028" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="48" cy="48" r="45" fill="url(#ytmRedBadge)" />
+                    <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
+                    <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
+                  </svg>
+                  <span class="accent-badge">Masaüstü Uygulaması</span>
+                </div>
+                <div class="showcase-index-wrap">
+                  <span class="platform-label">Windows 10/11 · WebView2</span>
+                  <span class="chapter-num" aria-hidden="true">03</span>
+                </div>
               </div>
-              <span class="project-version">Windows 10/11 · WebView2</span>
-            </div>
 
-            <h3 class="project-title">YouTube Music Desktop</h3>
+              <h3 class="showcase-title">YouTube Music Desktop</h3>
 
-            <p class="project-description">
-              Electron kullanmadan Rust ve Windows yerel WebView2 motoruyla geliştirilen hafif,
-              çerçevesiz YouTube Music masaüstü uygulaması. Animasyonlu açılış ekranı, sade
-              −/× pencere kontrolleri, Spotify tarzı canlı Discord Rich Presence, Google 2FA uyumlu
-              navigasyon koruması ve sistem tepsisi desteği sunar.
-            </p>
+              <p class="showcase-desc">
+                Electron kullanmadan Rust ve Windows yerel WebView2 motoruyla geliştirilen hafif,
+                çerçevesiz YouTube Music masaüstü uygulaması. Animasyonlu açılış ekranı, sade
+                −/× pencere kontrolleri, Spotify tarzı canlı Discord Rich Presence, Google 2FA
+                uyumlu navigasyon koruması ve sistem tepsisi desteği sunar.
+              </p>
 
-            <div class="project-metrics">
-              <div class="metric-chip">
-                <strong>WebView2</strong>
-                <span>Electron Yok</span>
+              <div class="spec-grid">
+                <div class="spec-box">
+                  <strong>WebView2</strong>
+                  <span>Electron Yok</span>
+                </div>
+                <div class="spec-box">
+                  <strong>Discord</strong>
+                  <span>Canlı RPC</span>
+                </div>
+                <div class="spec-box">
+                  <strong>MIT</strong>
+                  <span>Açık Kaynak</span>
+                </div>
               </div>
-              <div class="metric-chip">
-                <strong>Discord</strong>
-                <span>Canlı RPC</span>
+
+              <div class="chip-row" aria-label="Kullanılan teknolojiler">
+                <span class="tech-chip">Rust</span>
+                <span class="tech-chip">WebView2</span>
+                <span class="tech-chip">Discord RPC</span>
+                <span class="tech-chip">Sistem Tepsisi</span>
+                <span class="tech-chip">Windows 11 UI</span>
               </div>
-              <div class="metric-chip">
-                <strong>MIT</strong>
-                <span>Açık Kaynak</span>
+
+              <div class="showcase-actions">
+                <a
+                  href="https://yagizkaansaklu.xyz/ytmusic-desktop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                  <span>Website</span>
+                </a>
+
+                <a
+                  href="https://github.com/yagizkaansaklu/ytmusic-desktop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                  <span>GitHub Repo</span>
+                </a>
+
+                <a
+                  href="https://github.com/yagizkaansaklu/ytmusic-desktop/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>İndir</span>
+                </a>
               </div>
             </div>
-
-            <div class="tag-list" aria-label="Kullanılan teknolojiler">
-              <span class="tag">Rust</span>
-              <span class="tag">WebView2</span>
-              <span class="tag">Discord RPC</span>
-              <span class="tag">Sistem Tepsisi</span>
-              <span class="tag">Windows 11 UI</span>
-            </div>
-
-            <div class="project-actions">
-              <a
-                href="https://yagizkaansaklu.xyz/ytmusic-desktop"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-                <span>Website</span>
-              </a>
-
-              <a
-                href="https://github.com/yagizkaansaklu/ytmusic-desktop"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-                    fill="currentColor"
-                    stroke="none"
-                  />
-                </svg>
-                <span>GitHub Repo</span>
-              </a>
-
-              <a
-                href="https://github.com/yagizkaansaklu/ytmusic-desktop/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>İndir</span>
-              </a>
-            </div>
-          </div>
-        </article>
+          </article>
         </div>
 
-        <!--
-          Yeni proje eklemek için bu grid içine bir <article class="project-mini-card"> ekleyebilirsiniz.
-        -->
-        <div class="coming-soon-slot reveal">
-          <div class="coming-soon-left">
-            <span class="coming-dot"></span>
+        <!-- Upcoming Repositories Banner -->
+        <div class="upcoming-bar bento-surface reveal">
+          <div class="upcoming-info">
+            <span class="upcoming-beacon" aria-hidden="true"></span>
             <div>
-              <h3>Yeni projeler geliştirme aşamasında</h3>
-              <p>Yakında yayınlanacak açık kaynak araçlar ve web projeleri burada yer alacak.</p>
+              <h3>Yeni açık kaynak araçlar yolda</h3>
+              <p>Geliştirme aşamasındaki diğer masaüstü ve web deneylerini GitHub üzerinden inceleyebilirsin.</p>
             </div>
           </div>
           <a
             href="https://github.com/yagizkaansaklu?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-link"
+            class="btn btn-secondary"
           >
-            Tüm GitHub depolarını gör ↗
+            <span>Tüm Depoları Gör</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- About & Approach Section -->
-    <section class="section" id="hakkimda">
+    <!-- Engineering Philosophy & Approach Bento Section -->
+    <section class="section" id="yaklasim" aria-labelledby="yaklasim-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow">Hakkımda</span>
-          <h2 class="section-title">Nasıl üretiyorum?</h2>
-          <p class="section-desc">
-            İyi bir yazılımın sadece çalışması değil; açıldığında hafif hissettirmesi, göze hoş
-            gelmesi ve kullanıcının zamanına saygı duyması gerektiğine inanıyorum.
+        <div class="section-intro reveal">
+          <span class="mono-kicker">MÜHENDİSLİK YAKLAŞIMI</span>
+          <h2 class="section-heading" id="yaklasim-heading">Kod ve tasarım ilkelerim</h2>
+          <p class="section-sub">
+            İyi bir yazılım yalnızca işlevini yerine getirmekle kalmamalı; hızlı açılmalı, belleği
+            yormamalı ve her pikselinde özen hissettirmelidir.
           </p>
         </div>
 
-        <div class="bento-grid">
-          <div class="bento-card bento-wide spotlight-card reveal">
-            <div class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
+        <div class="principles-bento">
+          <article class="bento-surface principle-card principle-featured spotlight-card reveal">
+            <div class="principle-top">
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <span class="mono-tag">01 · PERFORMANS</span>
             </div>
-            <h3>Hafiflik ve Performans Önceliği</h3>
+            <h3>Hafiflik ve Doğrudan Mimari</h3>
             <p>
-              Bir masaüstü aracının yüzlerce megabayt RAM tüketmesi gerekmiyor. İhtiyaç kadar
-              bağımlılık, temiz mimari ve doğrudan amaca hizmet eden kod yapısıyla hızlı açılan,
-              sessiz çalışan uygulamalar geliştiriyorum.
+              Küçük bir masaüstü aracının yüzlerce megabayt RAM tüketmesi gerekmiyor. İhtiyaç kadar
+              bağımlılık, işletim sisteminin yerleşik yetenekleri ve yalın kod mimarisiyle anında
+              tepki veren, arka planda sessiz çalışan uygulamalar kurguluyorum.
             </p>
-          </div>
+          </article>
 
-          <div class="bento-card spotlight-card reveal">
-            <div class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <path d="M3 9h18M9 21V9" />
-              </svg>
+          <article class="bento-surface principle-card spotlight-card reveal">
+            <div class="principle-top">
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M3 9h18M9 21V9" />
+                </svg>
+              </div>
+              <span class="mono-tag">02 · DENEYİM</span>
             </div>
-            <h3>Sade Arayüz Tasarımı</h3>
+            <h3>Gürültüsüz Arayüzler</h3>
             <p>
-              Karmaşık menüler yerine ilk bakışta anlaşılır, dengeli tipografi ve özenli
-              mikro-etkileşimler sunan arayüzler kurguluyorum.
+              Karmaşık ayar menüleri yerine net hiyerarşi, güçlü tipografik kontrast ve amaca
+              hizmet eden mikro-etkileşimler tasarlıyorum.
             </p>
-          </div>
+          </article>
 
-          <div class="bento-card spotlight-card reveal">
-            <div class="bento-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
+          <article class="bento-surface principle-card spotlight-card reveal">
+            <div class="principle-top">
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <span class="mono-tag">03 · GÜVEN</span>
             </div>
-            <h3>Şeffaf ve Güvenli</h3>
+            <h3>Şeffaf ve Açık Kaynak</h3>
             <p>
-              Telemetri, gereksiz arka plan servisleri veya gizli izleme olmadan; doğrulanabilir ve
-              açık kaynak yazılımlar üretiyorum.
+              Gizli telemetri, reklam veya gereksiz arka plan servisleri olmadan; incelenebilir,
+              doğrulanabilir ve topluluğa açık yazılımlar geliştiriyorum.
             </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Skills / Tech Stack Section -->
-    <section class="section" id="yetenekler">
+    <!-- Tech Stack Matrix Section -->
+    <section class="section" id="teknolojiler" aria-labelledby="teknolojiler-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow">Araç Kutusu</span>
-          <h2 class="section-title">Kullandığım Teknolojiler</h2>
+        <div class="section-intro reveal">
+          <span class="mono-kicker">ARAÇ KUTUSU</span>
+          <h2 class="section-heading" id="teknolojiler-heading">Kullandığım Teknolojiler</h2>
         </div>
 
-        <div class="stack-grid reveal">
-          <div class="stack-group spotlight-card">
-            <h3 class="stack-heading">Diller</h3>
-            <div class="stack-pills">
-              <span class="stack-pill">Python</span>
-              <span class="stack-pill">HTML5 &amp; CSS3</span>
-              <span class="stack-pill">JavaScript</span>
-              <span class="stack-pill">TypeScript</span>
-              <span class="stack-pill">Rust</span>
+        <div class="matrix-grid">
+          <div class="bento-surface matrix-card spotlight-card reveal">
+            <div class="matrix-head">
+              <span class="matrix-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              <h3>Programlama Dilleri</h3>
+            </div>
+            <div class="matrix-tags">
+              <span class="matrix-pill">Python</span>
+              <span class="matrix-pill">Rust</span>
+              <span class="matrix-pill">JavaScript</span>
+              <span class="matrix-pill">TypeScript</span>
+              <span class="matrix-pill">HTML5 &amp; CSS3</span>
             </div>
           </div>
 
-          <div class="stack-group spotlight-card">
-            <h3 class="stack-heading">Web &amp; Arayüz</h3>
-            <div class="stack-pills">
-              <span class="stack-pill">Modern CSS</span>
-              <span class="stack-pill">Responsive UI</span>
-              <span class="stack-pill">Next.js / React</span>
-              <span class="stack-pill">Tasarım Sistemleri</span>
+          <div class="bento-surface matrix-card spotlight-card reveal">
+            <div class="matrix-head">
+              <span class="matrix-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </span>
+              <h3>Web &amp; Arayüz</h3>
+            </div>
+            <div class="matrix-tags">
+              <span class="matrix-pill">Modern CSS</span>
+              <span class="matrix-pill">Responsive UI</span>
+              <span class="matrix-pill">Next.js / React</span>
+              <span class="matrix-pill">Tasarım Sistemleri</span>
             </div>
           </div>
 
-          <div class="stack-group spotlight-card">
-            <h3 class="stack-heading">Masaüstü &amp; Araçlar</h3>
-            <div class="stack-pills">
-              <span class="stack-pill">Windows API</span>
-              <span class="stack-pill">PyInstaller &amp; Inno Setup</span>
-              <span class="stack-pill">Git &amp; GitHub Actions</span>
-              <span class="stack-pill">GitHub Pages</span>
+          <div class="bento-surface matrix-card spotlight-card reveal">
+            <div class="matrix-head">
+              <span class="matrix-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </span>
+              <h3>Masaüstü &amp; Sistem</h3>
+            </div>
+            <div class="matrix-tags">
+              <span class="matrix-pill">Windows API &amp; DWM</span>
+              <span class="matrix-pill">WebView2</span>
+              <span class="matrix-pill">PyInstaller &amp; Inno Setup</span>
+              <span class="matrix-pill">Git &amp; GitHub Actions</span>
             </div>
           </div>
         </div>
@@ -1063,19 +1244,21 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="section" id="iletisim">
+    <section class="section" id="iletisim" aria-labelledby="iletisim-heading">
       <div class="container">
-        <div class="contact-card spotlight-card reveal">
-          <div class="contact-copy">
-            <span class="section-eyebrow">İletişim</span>
-            <h2 class="section-title">Bir fikrin veya geri bildirimin mi var?</h2>
-            <p class="section-desc">
+        <div class="contact-bento bento-surface spotlight-card reveal">
+          <div class="contact-text">
+            <span class="mono-kicker">İLETİŞİM</span>
+            <h2 class="section-heading" id="iletisim-heading">
+              Bir fikrin, önerin veya geri bildirimin mi var?
+            </h2>
+            <p class="section-sub">
               Projelerim hakkında konuşmak, hata bildirmek, iş birliği yapmak ya da sadece merhaba
-              demek için bana e-posta veya GitHub üzerinden ulaşabilirsin.
+              demek için e-posta adresimi kopyalayabilir veya doğrudan ulaşabilirsin.
             </p>
           </div>
 
-          <div class="contact-actions">
+          <div class="contact-cta-group">
             <button
               type="button"
               class="btn btn-primary"
@@ -1118,21 +1301,87 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">
-        © <span id="currentYear">2026</span> Yağız Kaan Saklu. Sade HTML, CSS &amp; JS ile hazırlandı.
-      </p>
-      <div class="footer-links">
+  <!-- Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <span class="dock-monogram" aria-hidden="true">YK</span>
+        <p>© <span id="currentYear">2026</span> Yağız Kaan Şaklu</p>
+      </div>
+      <div class="footer-nav">
         <a href="#projeler">Projeler</a>
+        <a href="#yaklasim">Yaklaşım</a>
         <a href="https://github.com/yagizkaansaklu" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="#top">Yukarı çık ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- Toast notification -->
+  <!-- Accessible Command Palette Modal (Ctrl+K) -->
+  <div
+    class="cmd-backdrop"
+    id="cmdBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cmdDialogTitle"
+    hidden
+  >
+    <div class="cmd-modal">
+      <div class="cmd-header">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input
+          type="text"
+          id="cmdInput"
+          class="cmd-input"
+          placeholder="Proje veya eylem ara..."
+          aria-label="Proje veya eylem ara"
+          autocomplete="off"
+        />
+        <span class="sr-only" id="cmdDialogTitle">Hızlı Geçiş Menüsü</span>
+        <button type="button" class="cmd-esc-btn" id="cmdCloseBtn" aria-label="Menüyü kapat">
+          ESC
+        </button>
+      </div>
+
+      <div class="cmd-list" id="cmdList" role="listbox" aria-label="Komutlar">
+        <button type="button" class="cmd-item" data-action="jump" data-target="#proje-financetracker">
+          <span class="cmd-item-dot dot-gold" aria-hidden="true"></span>
+          <span class="cmd-item-label">FinanceTracker</span>
+          <span class="cmd-item-hint">Projeye git</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="jump" data-target="#proje-lenos">
+          <span class="cmd-item-dot dot-yellow" aria-hidden="true"></span>
+          <span class="cmd-item-label">Lenos Launcher</span>
+          <span class="cmd-item-hint">Projeye git</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="jump" data-target="#proje-ytmusic">
+          <span class="cmd-item-dot dot-red" aria-hidden="true"></span>
+          <span class="cmd-item-label">YouTube Music Desktop</span>
+          <span class="cmd-item-hint">Projeye git</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="theme">
+          <span class="cmd-item-dot dot-violet" aria-hidden="true"></span>
+          <span class="cmd-item-label">Açık / Koyu Temayı Değiştir</span>
+          <span class="cmd-item-hint">Görünüm</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="copy-email">
+          <span class="cmd-item-dot dot-violet" aria-hidden="true"></span>
+          <span class="cmd-item-label">E-posta Adresini Kopyala</span>
+          <span class="cmd-item-hint">yagizkaansaklu@gmail.com</span>
+        </button>
+        <button type="button" class="cmd-item" data-action="external" data-url="https://github.com/yagizkaansaklu">
+          <span class="cmd-item-dot dot-violet" aria-hidden="true"></span>
+          <span class="cmd-item-label">GitHub Profilini Aç</span>
+          <span class="cmd-item-hint">github.com/yagizkaansaklu ↗</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
