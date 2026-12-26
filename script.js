@@ -249,6 +249,68 @@
   updateNvnyHint();
 
   /* ---------------------------------------------------------
+     3d. YouTube Music Desktop Interactive Multi-Screen Preview
+     --------------------------------------------------------- */
+  const ytmWidget = document.getElementById("ytmMiniWidget");
+  const ytmPreviewHint = document.getElementById("ytmPreviewHint");
+  const ytmScreenTabs = document.querySelectorAll(".ytm-screen-tab");
+  const ytmScreenPanels = document.querySelectorAll("[data-screen-panel]");
+  const ytmTrackBtns = document.querySelectorAll(".ytm-track-item");
+  const ytmPlayToggle = document.getElementById("ytmPlayToggle");
+  const ytmNowTitle = document.getElementById("ytmNowTitle");
+  const ytmNowSub = document.getElementById("ytmNowSub");
+  const ytmNowTime = document.getElementById("ytmNowTime");
+  const ytmRpcTitle = document.getElementById("ytmRpcTitle");
+  const ytmRpcArtist = document.getElementById("ytmRpcArtist");
+  const ytmRpcDur = document.getElementById("ytmRpcDur");
+
+  ytmScreenTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.screen;
+      ytmScreenTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      ytmScreenPanels.forEach((panel) => {
+        panel.classList.toggle("active", panel.dataset.screenPanel === target);
+      });
+
+      if (ytmPreviewHint && tab.dataset.hint) {
+        ytmPreviewHint.textContent = tab.dataset.hint;
+      }
+    });
+  });
+
+  ytmTrackBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ytmTrackBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const title = btn.dataset.title || "Starboy";
+      const artist = btn.dataset.artist || "The Weeknd";
+      const dur = btn.dataset.dur || "3:50";
+
+      if (ytmNowTitle) ytmNowTitle.textContent = title;
+      if (ytmNowSub) ytmNowSub.textContent = artist;
+      if (ytmNowTime) ytmNowTime.textContent = `1:42 / ${dur}`;
+      if (ytmRpcTitle) ytmRpcTitle.textContent = title;
+      if (ytmRpcArtist) ytmRpcArtist.textContent = artist;
+      if (ytmRpcDur) ytmRpcDur.textContent = dur.padStart(5, "0");
+
+      if (ytmWidget) ytmWidget.classList.remove("paused");
+    });
+  });
+
+  if (ytmPlayToggle && ytmWidget) {
+    ytmPlayToggle.addEventListener("click", () => {
+      ytmWidget.classList.toggle("paused");
+    });
+  }
+
+  /* ---------------------------------------------------------
      4. Copy Email with Toast Notification
      --------------------------------------------------------- */
   const copyEmailBtn = document.getElementById("copyEmailBtn");

@@ -7,7 +7,7 @@
   <meta name="google-site-verification" content="-Re2TFm4mL8aFlmnlQ1UECLe0b9XQ9Swacr_Y-CMVXY" />
   <meta
     name="description"
-    content="Yağız Kaan Saklu'nun kişisel web sitesi. FinanceTracker, Lenos Launcher, Ne Var Ne Yok ve diğer açık kaynak masaüstü & web projeleri."
+    content="Yağız Kaan Saklu'nun kişisel web sitesi. FinanceTracker, Lenos Launcher, Ne Var Ne Yok, YouTube Music Desktop ve diğer açık kaynak masaüstü & web projeleri."
   />
   <meta name="theme-color" content="#09080f" />
 
@@ -193,7 +193,8 @@
   <span class="c-key">"aktif_projeler"</span><span class="c-punct">: [</span>
     <span class="c-accent">"FinanceTracker"</span><span class="c-punct">,</span>
     <span class="c-accent">"Lenos Launcher"</span><span class="c-punct">,</span>
-    <span class="c-accent">"Ne Var Ne Yok"</span>
+    <span class="c-accent">"Ne Var Ne Yok"</span><span class="c-punct">,</span>
+    <span class="c-accent">"YouTube Music Desktop"</span>
   <span class="c-punct">],</span>
   <span class="c-key">"ilkeler"</span><span class="c-punct">: {</span>
     <span class="c-key">"gereksiz_yuk"</span><span class="c-punct">:</span> <span class="c-bool">false</span><span class="c-punct">,</span>
@@ -777,6 +778,317 @@
                   />
                 </svg>
                 <span>GitHub Repo</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Featured Project 4: YouTube Music Desktop (Red Theme) -->
+        <article class="project-featured project-red spotlight-card reveal">
+          <!-- Interactive Multi-Screen Preview of YouTube Music Desktop -->
+          <div class="project-visual">
+            <div class="preview-toolbar">
+              <span class="preview-label">Etkileşimli Önizleme</span>
+              <span class="preview-hint" id="ytmPreviewHint">Ana Pencere · Çerçevesiz UI</span>
+            </div>
+
+            <div class="ytm-mini" id="ytmMiniWidget">
+              <div class="ytm-screen-tabs" role="tablist" aria-label="Uygulama ekranları">
+                <button
+                  type="button"
+                  class="ytm-screen-tab active"
+                  data-screen="window"
+                  data-hint="Ana Pencere · Çerçevesiz UI"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Ana Pencere
+                </button>
+                <button
+                  type="button"
+                  class="ytm-screen-tab"
+                  data-screen="splash"
+                  data-hint="Açılış Ekranı · Animasyonlu"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Açılış Ekranı
+                </button>
+                <button
+                  type="button"
+                  class="ytm-screen-tab"
+                  data-screen="rpc"
+                  data-hint="Discord RPC · Dinliyor"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Discord RPC
+                </button>
+              </div>
+
+              <!-- Screen 1: Main Frameless Window -->
+              <div class="ytm-screen active" data-screen-panel="window">
+                <div class="ytm-win-frame">
+                  <div class="ytm-titlebar">
+                    <div class="ytm-brand-inline">
+                      <svg class="ytm-svg-logo" viewBox="0 0 96 96" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="ytmRedWin" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FF1744" />
+                            <stop offset="100%" stop-color="#D50028" />
+                          </linearGradient>
+                        </defs>
+                        <circle cx="48" cy="48" r="45" fill="url(#ytmRedWin)" />
+                        <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
+                        <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
+                      </svg>
+                      <span>Music</span>
+                    </div>
+
+                    <div class="ytm-search-pill">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M20 20l-3.5-3.5" />
+                      </svg>
+                      <span>Şarkı, albüm, sanatçı ara</span>
+                    </div>
+
+                    <div class="ytm-win-controls" aria-hidden="true">
+                      <span class="ytm-win-btn">−</span>
+                      <span class="ytm-win-btn close">×</span>
+                    </div>
+                  </div>
+
+                  <div class="ytm-win-body">
+                    <div class="ytm-track-list" id="ytmTrackList">
+                      <button
+                        type="button"
+                        class="ytm-track-item active"
+                        data-title="Starboy"
+                        data-artist="The Weeknd · Daft Punk"
+                        data-dur="3:50"
+                      >
+                        <span class="ytm-cover c1" aria-hidden="true">♪</span>
+                        <span class="ytm-track-meta">
+                          <span class="ytm-track-name">Starboy</span>
+                          <span class="ytm-track-artist">The Weeknd · Daft Punk</span>
+                        </span>
+                        <span class="ytm-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="ytm-track-item"
+                        data-title="Midnight City"
+                        data-artist="M83 · Hurry Up, We're Dreaming"
+                        data-dur="4:03"
+                      >
+                        <span class="ytm-cover c2" aria-hidden="true">♫</span>
+                        <span class="ytm-track-meta">
+                          <span class="ytm-track-name">Midnight City</span>
+                          <span class="ytm-track-artist">M83 · Hurry Up, We're Dreaming</span>
+                        </span>
+                        <span class="ytm-track-time">4:03</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="ytm-track-item"
+                        data-title="After Hours"
+                        data-artist="The Weeknd"
+                        data-dur="6:01"
+                      >
+                        <span class="ytm-cover c3" aria-hidden="true">▶</span>
+                        <span class="ytm-track-meta">
+                          <span class="ytm-track-name">After Hours</span>
+                          <span class="ytm-track-artist">The Weeknd</span>
+                        </span>
+                        <span class="ytm-track-time">6:01</span>
+                      </button>
+                    </div>
+
+                    <div class="ytm-player-bar">
+                      <button
+                        type="button"
+                        class="ytm-play-toggle"
+                        id="ytmPlayToggle"
+                        aria-label="Oynat veya duraklat"
+                      >
+                        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+                          <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none" />
+                        </svg>
+                        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                          <polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />
+                        </svg>
+                      </button>
+                      <div class="ytm-now-playing">
+                        <span class="ytm-now-title" id="ytmNowTitle">Starboy</span>
+                        <span class="ytm-now-sub" id="ytmNowSub">The Weeknd · Daft Punk</span>
+                      </div>
+                      <span class="ytm-now-time" id="ytmNowTime">1:42 / 3:50</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 2: Animated Splash Screen -->
+              <div class="ytm-screen" data-screen-panel="splash">
+                <div class="ytm-splash-stage">
+                  <div class="ytm-splash-glow" aria-hidden="true"></div>
+                  <div class="ytm-splash-lockup">
+                    <svg class="ytm-splash-logo" viewBox="0 0 96 96" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="ytmRedSplash" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#FF1744" />
+                          <stop offset="100%" stop-color="#D50028" />
+                        </linearGradient>
+                      </defs>
+                      <circle cx="48" cy="48" r="45" fill="url(#ytmRedSplash)" />
+                      <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
+                      <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
+                    </svg>
+                    <span class="ytm-splash-word">Music</span>
+                  </div>
+                  <span class="ytm-splash-caption">WebView2 arka planda hazırlanırken kesintisiz açılış</span>
+                </div>
+              </div>
+
+              <!-- Screen 3: Discord Rich Presence -->
+              <div class="ytm-screen" data-screen-panel="rpc">
+                <div class="ytm-rpc-card">
+                  <div class="ytm-rpc-top">
+                    <span class="ytm-rpc-status">DİNLİYOR · YOUTUBE MUSIC</span>
+                    <span class="ytm-rpc-pipe">Named Pipe IPC</span>
+                  </div>
+
+                  <div class="ytm-rpc-body">
+                    <div class="ytm-rpc-art" aria-hidden="true">
+                      <svg viewBox="0 0 96 96">
+                        <defs>
+                          <linearGradient id="ytmRedRpc" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FF1744" />
+                            <stop offset="100%" stop-color="#D50028" />
+                          </linearGradient>
+                        </defs>
+                        <circle cx="48" cy="48" r="45" fill="url(#ytmRedRpc)" />
+                        <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
+                        <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
+                      </svg>
+                    </div>
+                    <div class="ytm-rpc-meta">
+                      <strong id="ytmRpcTitle">Starboy</strong>
+                      <span id="ytmRpcArtist">The Weeknd · Daft Punk</span>
+                      <div class="ytm-rpc-progress">
+                        <div class="ytm-rpc-bar"><span></span></div>
+                        <div class="ytm-rpc-times">
+                          <span>01:42</span>
+                          <span id="ytmRpcDur">03:50</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ytm-rpc-btn-mock">YouTube Music'te Dinle</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Details & Action Buttons -->
+          <div class="project-info">
+            <div class="project-top-row">
+              <div class="project-brand-badge">
+                <svg class="ytm-badge-svg" viewBox="0 0 96 96" width="30" height="30" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ytmRedBadge" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FF1744" />
+                      <stop offset="100%" stop-color="#D50028" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="48" cy="48" r="45" fill="url(#ytmRedBadge)" />
+                  <circle cx="48" cy="48" r="27.2" fill="none" stroke="#FFFFFF" stroke-width="4.4" />
+                  <polygon points="40,33.5 40,62.5 64.5,48" fill="#FFFFFF" />
+                </svg>
+                <span class="badge-featured">Masaüstü Uygulaması</span>
+              </div>
+              <span class="project-version">Windows 10/11 · WebView2</span>
+            </div>
+
+            <h3 class="project-title">YouTube Music Desktop</h3>
+
+            <p class="project-description">
+              Electron kullanmadan Rust ve Windows yerel WebView2 motoruyla geliştirilen hafif,
+              çerçevesiz YouTube Music masaüstü uygulaması. Animasyonlu açılış ekranı, sade
+              −/× pencere kontrolleri, Spotify tarzı canlı Discord Rich Presence, Google 2FA uyumlu
+              navigasyon koruması ve sistem tepsisi desteği sunar.
+            </p>
+
+            <div class="project-metrics">
+              <div class="metric-chip">
+                <strong>WebView2</strong>
+                <span>Electron Yok</span>
+              </div>
+              <div class="metric-chip">
+                <strong>Discord</strong>
+                <span>Canlı RPC</span>
+              </div>
+              <div class="metric-chip">
+                <strong>MIT</strong>
+                <span>Açık Kaynak</span>
+              </div>
+            </div>
+
+            <div class="tag-list" aria-label="Kullanılan teknolojiler">
+              <span class="tag">Rust</span>
+              <span class="tag">WebView2</span>
+              <span class="tag">Discord RPC</span>
+              <span class="tag">Sistem Tepsisi</span>
+              <span class="tag">Windows 11 UI</span>
+            </div>
+
+            <div class="project-actions">
+              <a
+                href="https://yagizkaansaklu.xyz/ytmusic-desktop"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+                <span>Website</span>
+              </a>
+
+              <a
+                href="https://github.com/yagizkaansaklu/ytmusic-desktop"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+                <span>GitHub Repo</span>
+              </a>
+
+              <a
+                href="https://github.com/yagizkaansaklu/ytmusic-desktop/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>İndir</span>
               </a>
             </div>
           </div>
