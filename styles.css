@@ -2714,6 +2714,21 @@ html[data-theme="light"] .ytm-screen-tab.active {
   }
 }
 
+@media (max-width: 540px) {
+  .cmd-trigger {
+    display: none;
+  }
+
+  .dock-controls {
+    gap: 6px;
+  }
+
+  .control-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
+
 @media (max-width: 390px) {
   .spec-grid {
     grid-template-columns: minmax(0, 1fr);
